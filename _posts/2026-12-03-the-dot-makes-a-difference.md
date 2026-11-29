@@ -8,10 +8,12 @@ tags:
   - bash
   - rhcsa
   - filesystems
-description: "Compare three cp commands to see why hidden files disappear, directory nesting changes, and a destination slash can catch a mistaken path."
+description: "Copy a directory's contents in Linux with cp -a source/. destination/, including hidden files. See how source and source/* produce different layouts."
 ---
 
 A directory copy can finish without an error and still leave you with the wrong result: an extra directory level, or a missing configuration file whose name starts with a dot.
+
+If you want everything inside `source` to go straight into an existing `destination` directory, use `cp -a source/. destination/`. That copies hidden files too, and leaves you with `destination/notes.txt` instead of `destination/source/notes.txt`.
 
 For this RHCSA preparation article, let’s compare three commands that look almost interchangeable. The useful part is knowing which files the shell passes to `cp`, and which directory level you intend to copy.
 
