@@ -1,7 +1,7 @@
 ---
 title: "Git Fetch vs Pull vs Push"
 date: 2026-10-27
-last_modified_at: 2026-11-24
+last_modified_at: 2026-11-29
 categories:
   - git
   - version-control
@@ -10,7 +10,7 @@ tags:
   - remotes
   - workflows
   - version-control
-description: "Understand fetch, pull and push with practical examples and diagrams: inspect remote changes, update local branches and share commits without surprises."
+description: "Git pull brings remote changes into your current branch, git push sends local commits to the remote, and git fetch lets you inspect changes first."
 ---
 
 > In the [previous post]({{ '/git/version-control/getting-started-with-git-branches/' | relative_url }}), we gave our work a little room to grow with branches. Now let’s get those branches talking to another repository.
@@ -19,9 +19,9 @@ You commit a change, open GitHub, and it isn’t there. Or you edit a file on Gi
 
 It is easy to look at either situation and wonder whether Git missed something. Usually, nothing has gone wrong. There are two repositories involved, and they have not exchanged those changes yet.
 
-That is where `fetch`, `pull` and `push` come in. The names are short; the confusion they cause can last for a long time. Let’s work through what each command actually does, using the same sort of small configuration change we used in the [branches article]({{ '/git/version-control/getting-started-with-git-branches/' | relative_url }}).
+## Git pull vs push
 
-Here is the distinction we will use throughout:
+Use `git pull` when a change on GitHub needs to come into your current branch. Use `git push` when a commit you made locally needs to go to GitHub. If the change is still an edit in your working tree, commit it before pushing. If you want to see what changed on GitHub before bringing it into your branch, start with `git fetch`.
 
 | Command | What it updates | Does it change your working files? | Use it when… |
 | --- | --- | --- | --- |
