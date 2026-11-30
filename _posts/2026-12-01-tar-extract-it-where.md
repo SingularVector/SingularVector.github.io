@@ -1,7 +1,6 @@
 ---
 title: "Extract It Where? Making Sense of tar Archives"
 date: 2026-12-01
-published: false
 categories:
   - Linux
 tags:
