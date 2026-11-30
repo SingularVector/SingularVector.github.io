@@ -19,7 +19,7 @@ While preparing for RHCSA, this is the part of `tar` I want to make clear: **the
 
 ## Make an Archive We Can Inspect
 
-Use GNU tar on a Linux lab machine, with your ordinary account. Create a new practice directory; if the name already exists, choose another. Run the commands in order, stopping if one fails.
+Use GNU tar on a Linux lab machine, with your ordinary account. Create a new practice directory; if the name in the example already exists, choose another. Run the commands in order, stopping if one fails.
 
 ```bash
 # Keep the experiment separate from existing files.
