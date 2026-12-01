@@ -58,11 +58,11 @@
 .home-refresh .pagination { font-size: 14px; margin-top: 26px; }
 @media (max-width: 760px) {
  .home-refresh#main { padding: 0 22px 45px; }
- .home-hero { padding-top: 28px; }
+ .home-hero { padding: 20px 0 8px; }
  .home-refresh .home-hero h1 { letter-spacing: -1.6px; }
  .home-refresh .home-intro { font-size: 16px; }
  .home-feature-grid { grid-template-columns: 1fr; gap: 14px; }
- .home-feature { padding: 24px; }
+ .home-feature { padding: 18px 20px; }
  .home-refresh .home-feature h3 { margin-top: 13px; }
  .home-topic-links { grid-template-columns: 1fr; gap: 0; }
  .home-topic-links a + a { border-top: 0; }
@@ -73,8 +73,10 @@
  .home-post-date { grid-column: 1 / 3; }
  .home-post-arrow { padding-top: 16px; }
  .home-refresh .home-post h3 { font-size: 20px; }
- .home-actions { gap: 12px 20px; }
- .home-byline { align-items: flex-start; }
+ .home-actions { gap: 12px 20px; margin-top: 14px; }
+ .home-byline { align-items: flex-start; margin-top: 12px; padding-top: 8px; }
+ .home-section[aria-labelledby="featured-heading"] { padding-top: 20px; }
+ .home-section[aria-labelledby="featured-heading"] .home-section-heading { margin-bottom: 16px; }
  .layout--home-refresh .masthead__inner-wrap { padding: 15px 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .layout--home-refresh *, .layout--home-refresh *::before, .layout--home-refresh *::after { transition: none !important; animation: none !important; } }
