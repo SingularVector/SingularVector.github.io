@@ -15,7 +15,7 @@ description: "Revisit a real PowerShell cleanup solution: make retention rules e
 
 I had a lot of log files lying around. Different automations, different retention periods, and other teams asking whether the same cleanup could work for them too.
 
-That was the practical problem behind [my 2018 cleanup article]({% post_url 2018-12-27-PowerShell-Delete-Files-Older-Than-Days %}) and the [Remove-OldFiles repository](https://github.com/SingularVector/Remove-Old-Files). A CSV held the rules, and a file named `ignore` let us protect particular folders. It was useful because supporting another location did not mean writing another script.
+That was the practical problem behind [my guide to deleting files older than 30 days with PowerShell]({% post_url 2018-12-27-PowerShell-Delete-Files-Older-Than-Days %}) and the [Remove-OldFiles repository](https://github.com/SingularVector/Remove-Old-Files). A CSV held the rules, and a file named `ignore` let us protect particular folders. It was useful because supporting another location did not mean writing another script.
 
 Years later, it makes a good place to put [From a Script to a Tool]({% post_url 2026-11-07-from-a-script-to-a-tool %}) into practice. There is already a real requirement, some useful design, and code written by someone who apparently expected me to remember all his assumptions.
 

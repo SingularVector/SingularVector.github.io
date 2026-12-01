@@ -30,6 +30,8 @@ These instructions apply throughout this repository. Before writing, revising or
 
 ## Code and visuals
 
+- Use a bordered header at the top of every standalone script. Follow the layout in `assets/code/powershell/Remove-OldFiles.ps1` with these aligned fields in order: `Created on`, `Last Modified`, `Created by` and `Filename`. Use ISO dates (`YYYY-MM-DD`), preserve the original creation date and author, and update `Last Modified` when editing the script. Use PowerShell's comment-based `.NOTES` block for PowerShell scripts and the language's native comment syntax for other scripts.
+
 - Prefer readable examples: four spaces, no tabs; braces on their own lines, including single-statement blocks; aligned equals signs in PowerShell splats/hashtables; blank lines between logical steps; comments explaining decisions and non-obvious behaviour. Prefer `switch` over chained `if`/`elseif` where it improves clarity.
 - Prefer splatted PowerShell commands, especially when passing several parameters. Use descriptive splat names, aligned equals signs and one parameter per line so calls are easy to read and maintain.
 - Readability is a primary requirement. Comment code generously to explain its purpose, logical steps, assumptions and decisions, including in article examples and companion scripts. Keep comments useful and accurate as the code changes; favour clarity over clever shortcuts or compressed code.
