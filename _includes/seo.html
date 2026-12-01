@@ -3,6 +3,10 @@
 {%- assign title_separator = site.title_separator | default: '-' -%}
 
 {%- assign page_title = page.title | default: site.title | replace: '|', '&#124;' -%}
+{%- if paginator and paginator.page > 1 -%}
+  {%- assign page_label = site.data.ui-text[locale].page | default: "Page" -%}
+  {%- assign page_title = "Articles" | append: " " | append: title_separator | append: " " | append: page_label | append: " " | append: paginator.page -%}
+{%- endif -%}
 {%- if page_title contains site.title -%}
   {%- assign seo_title = page_title | replace: '|', '&#124;' -%}
 {%- else -%}
@@ -48,7 +52,7 @@
   {%- assign og_type = "website" -%}
 {%- endif -%}
 
-<title>{{ seo_title }}{% if paginator %}{% unless paginator.page == 1 %} {{ title_separator }} {{ site.data.ui-text[locale].page | default: "Page" }} {{ paginator.page }}{% endunless %}{% endif %}</title>
+<title>{{ seo_title }}</title>
 <meta name="description" content="{{ seo_description }}">
 {% if page.robots %}<meta name="robots" content="{{ page.robots | escape }}">{% endif %}
 

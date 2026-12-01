@@ -19,7 +19,7 @@ locale                   : "en-US"
 title                    : "SingularVector"
 title_separator          : "-"
 name                     : "SingularVector"
-description              : "Systems engineering and infrastructure automation by Daniele: 20+ years across Windows, Linux and identity, with practical PowerShell guides and tools."
+description              : "Systems engineering and infrastructure automation by Daniele: 25+ years across Windows, Linux and identity, with practical PowerShell guides and tools."
 url                      : "https://singularvector.github.io"
 baseurl                  : # the subpath of your site, e.g. "/blog"
 repository               : "SingularVector/singularvector.github.io"
@@ -121,7 +121,7 @@ analytics:
 author:
   name             : "SingularVector"
   avatar           : "/assets/images/site/logo.jpg" # path of avatar image, e.g. "/assets/images/bio-photo.jpg"
-  bio              : "Systems and infrastructure engineer with 20+ years of experience across Windows, Linux and identity. I build automation that makes complex environments easier to run, maintain and understand."
+  bio              : "Systems and infrastructure engineer with 25+ years of experience across Windows, Linux and identity. I build automation that makes complex environments easier to run, maintain and understand."
   location         : "PID 0"
   email            : "singularvector@tuta.com"
   links:

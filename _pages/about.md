@@ -1,6 +1,6 @@
 ---
 title: "About"
-description: "Meet Daniele, the systems and infrastructure engineer behind SingularVector, with 20+ years of experience across Windows, Linux, identity and automation."
+description: "Meet Daniele, the systems and infrastructure engineer behind SingularVector, with 25+ years of experience across Windows, Linux, identity and automation."
 permalink: /about/
 toc: true
 ---
