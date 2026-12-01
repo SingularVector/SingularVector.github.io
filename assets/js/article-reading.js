@@ -80,14 +80,20 @@
           try { await navigator.clipboard.writeText(text); } catch (error) { fallbackCopy(text); }
         } else { fallbackCopy(text); }
         button.textContent = 'Copied';
+        button.classList.add('is-copied');
         status.textContent = 'Code copied to clipboard.';
       } catch (error) {
         button.textContent = 'Copy failed';
+        button.classList.remove('is-copied');
         status.textContent = 'Copy failed. Select the code and copy it manually.';
       }
       button.focus({ preventScroll: true });
       window.clearTimeout(reset);
-      reset = window.setTimeout(function () { button.textContent = 'Copy code'; status.textContent = ''; }, 2500);
+      reset = window.setTimeout(function () {
+        button.textContent = 'Copy code';
+        button.classList.remove('is-copied');
+        status.textContent = '';
+      }, 2500);
     });
   });
 })();

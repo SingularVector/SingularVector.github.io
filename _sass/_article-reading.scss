@@ -3,7 +3,10 @@
   min-width: 0;
 
   .article-header { margin-bottom: 2em; }
-  .article-header__back { display: inline-block; margin-bottom: 1.1em; color: $muted-text-color; font-size: 0.75em; text-decoration: none; }
+  .article-header__navigation { display: flex; flex-wrap: wrap; gap: 0.4em 1.15em; margin-bottom: 1.1em; font-size: 0.75em; }
+  .article-header__navigation a { text-underline-offset: 0.2em; }
+  .article-header__back { color: $muted-text-color; }
+  .article-header__topic { color: $site-accent; }
   .page__title { line-height: 1.16; letter-spacing: -0.025em; overflow-wrap: anywhere; }
   .article-header__description { max-width: 65ch; margin: 0.9em 0; color: $muted-text-color; font-size: 1em; line-height: 1.65; }
   .article-header__meta { display: flex; gap: 0.45em 1.25em; flex-wrap: wrap; margin: 1em 0 0; font-size: 0.7em; line-height: 1.7; color: $muted-text-color; }
@@ -23,6 +26,7 @@
   .article-code { margin-bottom: 0; border: 1px solid $border-color; border-radius: $border-radius; overflow: hidden; }
   .article-code__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: 0.45em 0.8em; border-bottom: 1px solid $border-color; font: 12px/1.5 $sans-serif; color: $muted-text-color; background: $code-background-color; }
   .article-code__copy { padding: 0.45em 0.7em; min-height: 36px; border: 1px solid $border-color; border-radius: 3px; background: transparent; color: $text-color; font: inherit; cursor: pointer; }
+  .article-code__copy.is-copied { border-color: $site-accent; color: $site-accent; }
   .article-code pre { font-size: 13px; line-height: 1.65; overflow-x: auto; max-width: 100%; white-space: pre; }
   .article-code pre code { white-space: pre; overflow-wrap: normal; word-break: normal; }
   .article-pagination { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1em; clear: both; padding-top: 1.8em; }
@@ -40,7 +44,7 @@
 .article-author__toggle[hidden] { display: none; }
 .page--post a:focus-visible, .page--post button:focus-visible,
 .page--post pre:focus-visible, .page--post summary:focus-visible,
-.article-author button:focus-visible { outline: 2px solid $link-color; outline-offset: 4px; }
+.article-author button:focus-visible { outline: 2px solid $site-accent; outline-offset: 4px; }
 
 @media (max-width: 1023px) {
   .sidebar--post { margin-bottom: 0.75em; }

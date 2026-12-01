@@ -30,7 +30,7 @@
 }
 
 .reading-path__steps li::marker {
-    color: #8bdace;
+    color: $site-accent;
 }
 
 .reading-path__steps a {
@@ -124,7 +124,7 @@
 .tool-card__links a,
 .article-series a,
 .site-follow a {
-    color: #8bdace;
+    color: $site-accent;
 }
 
 .site-follow {
@@ -152,7 +152,7 @@
 .article-series a:focus-visible,
 .article-series summary:focus-visible,
 .site-follow a:focus-visible {
-    outline: 2px solid #8bdace;
+    outline: 2px solid $site-accent;
     outline-offset: 4px;
 }
 

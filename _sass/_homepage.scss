@@ -1,6 +1,6 @@
 /* Homepage only: article layouts and their typography remain unchanged. */
 .layout--home-refresh {
-  --home-ink: #eef1f5; --home-muted: #b1bac7; --home-accent: #8bdace;
+  --home-ink: #eef1f5; --home-muted: #b1bac7; --home-accent: #{$site-accent};
   --home-line: #424a57; --home-panel: #2b313d;
   background: #252a34; color: var(--home-ink);
 }
