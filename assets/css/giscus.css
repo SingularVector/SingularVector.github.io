@@ -1,0 +1,10 @@
+@import url("https://giscus.app/themes/dark.css");
+
+/* This theme loads inside the Giscus iframe, where the site CSS cannot reach. */
+.gsc-main:has(> .gsc-reactions) {
+  row-gap: 16px;
+}
+
+.gsc-main > .gsc-comments {
+  row-gap: 16px;
+}

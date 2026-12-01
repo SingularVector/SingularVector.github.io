@@ -9,7 +9,11 @@
         data-reactions-enabled="{{ site.comments.giscus.reactions_enabled | default: 1 }}"
         data-emit-metadata="{{ site.comments.giscus.emit_metadata | default: 0 }}"
         data-input-position="{{ site.comments.giscus.input_position | default: 'top' | escape }}"
+        {% if site.comments.giscus.theme_stylesheet %}
+        data-theme="{{ site.comments.giscus.theme_stylesheet | absolute_url | escape }}"
+        {% else %}
         data-theme="{{ site.comments.giscus.theme | default: 'dark' | escape }}"
+        {% endif %}
         data-lang="{{ site.comments.giscus.lang | default: 'en' | escape }}"
         {% if site.comments.giscus.lazy %}data-loading="lazy"{% endif %}
         crossorigin="anonymous"

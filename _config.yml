@@ -38,6 +38,7 @@ comments:
     emit_metadata        : 0
     input_position       : "top"
     theme                : "dark"
+    theme_stylesheet     : "/assets/css/giscus.css"
     lang                 : "en"
     lazy                 : true
   disqus:
