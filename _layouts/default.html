@@ -19,12 +19,6 @@
       {% include after-content.html %}
     </div>
 
-    {% if site.search == true and page.layout != "search" %}
-      <div class="search-content">
-        {% include_cached search/search_form.html locale=locale %}
-      </div>
-    {% endif %}
-
     <div id="footer" class="page__footer">
       <footer>
         {% include footer/custom.html %}

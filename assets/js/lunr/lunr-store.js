@@ -8,6 +8,9 @@ var store = [
       {%- assign l = true -%}
     {%- endif -%}
     {%- assign docs = c.docs | where_exp:'doc','doc.search != false' -%}
+    {%- if c.label == 'posts' -%}
+      {%- assign docs = docs | where_exp: 'doc', 'doc.hidden != true' | where_exp: 'doc', 'doc.published != false' | where_exp: 'doc', 'doc.date <= site.time' -%}
+    {%- endif -%}
     {%- for doc in docs -%}
       {%- if doc.header.teaser -%}
         {%- capture teaser -%}{{ doc.header.teaser }}{%- endcapture -%}
