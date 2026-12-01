@@ -5,6 +5,17 @@
   categories:
   - PowerShell
   - PowerShell_Tips
+  starting_points:
+    steps:
+      - post: 2018-12-27-PowerShell-Delete-Files-Older-Than-Days
+        title: Clean up old files
+        description: Preview and delete files last modified more than 30 days ago.
+      - post: 2019-01-03-PowerShell-Error-Handling
+        title: Troubleshoot script errors
+        description: Decide when a command should stop the script and what to handle with try and catch.
+      - post: 2021-06-02-Setup-Internal-PowerShell-Repository
+        title: Distribute modules to a team
+        description: See how an internal feed distributes versioned modules in this historical NuGet and IIS walkthrough.
 - id: linux
   title: Linux & the terminal
   description: "Practical Linux operations: SSH, files, links, redirection and terminal workflows, with explanations you can try in your own lab."

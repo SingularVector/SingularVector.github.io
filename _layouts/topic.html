@@ -2,6 +2,23 @@
 layout: discovery
 ---
 {% assign topic = site.data.topics | where: "id", page.topic_id | first %}
+{% if topic.starting_points %}
+  {% include reading-path-posts.html path=topic.starting_points %}
+  {% if reading_path_posts.size > 0 %}
+    <section class="reading-path" aria-labelledby="topic-starting-points">
+      <h2 id="topic-starting-points">Browse by task</h2>
+      <ul class="reading-path__steps">
+        {% for starting_post in reading_path_posts %}
+          {% assign starting_point = reading_path_steps[forloop.index0] %}
+          <li>
+            <a href="{{ starting_post.url | relative_url }}">{{ starting_point.title | escape }}</a>
+            <p>{{ starting_point.description | escape }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% endif %}
 {% include topic-reading-paths.html %}
 {% include topic-posts.html topic=topic %}
 <div class="discovery-toolbar"><span>{{ topic_posts | size }} {% if topic_posts.size == 1 %}article{% else %}articles{% endif %}</span><a href="{{ '/search/' | relative_url }}">Search the archive &rarr;</a></div>
