@@ -13,14 +13,14 @@ tags:
 header:
     teaser: "/assets/images/shared/AD_Logo.png"
 
-last_modified_at: 2026-11-02
+last_modified_at: 2026-12-01
 ---
 
 ## Scope and corrections
 
 This guide queries the AD `manager` relationship; it does not infer a reporting hierarchy from HR data. Missing or stale manager attributes produce an incomplete report. The examples require directory read access and a reachable DC; the ActiveDirectory module is needed for the native cmdlets, while the ADSI example targets Windows.
 
-The original 20-second result below is a measurement from my 2020 environment, not a performance guarantee. The ActiveRoles recursive example is retained as historical context: production traversal also needs cycle detection for inconsistent manager links. The LDAP approach avoids maintaining that client-side recursive traversal.
+The original 20-second result below is a measurement from my 2020 environment, not a performance guarantee. The Active Roles example requires the vendor’s Management Shell and an established connection. It keeps track of visited users so a circular manager relationship cannot keep the query running indefinitely.
 
 ## The problem
 
@@ -38,12 +38,7 @@ $paramGetADUser = @{
     Properties = 'DirectReports'
 }
 
-Get-ADUser @paramGetADUser | Select-Object 'DirectReports' -ExpandProperty 'DirectReports'
-
-# Output
-CN=Test\, User01,OU=Admin,OU=Users,OU=Admin,DC=automatuon,DC=lab
-CN=Test\, User02,OU=Admin,OU=Users,OU=Admin,DC=automatuon,DC=lab
-CN=Test\, User03,OU=Admin,OU=Users,OU=Admin,DC=automatuon,DC=lab
+Get-ADUser @paramGetADUser | Select-Object -ExpandProperty DirectReports
 ```
 
 But this only solves half of the problem as if any of the above users has direct reports it will not be shown in the output. Once solution would be to get all direct reports, cycle through them and recursively get direct reports.
@@ -54,7 +49,7 @@ While a valid approach it is inefficient and not so elegant at least for my pers
 
 If like me you are lucky enough to have access to *OneIdentity ActiveRoles* (once *Quest*) cmdlets the *Get-QADUser* has a *-Manager* parameter that effectively works like the above example.
 
-What is so special about the cmdlet is that we can turn it in a [recursive function](https://en.wikipedia.org/wiki/Recursion_(computer_science)) to get the full reporting chain (if you're wondering yes I've already done this)
+Start with the manager’s distinguished name. Query each set of direct reports, then queue any users you haven’t seen before.
 
 ```powershell
 function Get-ReportChain
@@ -67,21 +62,37 @@ function Get-ReportChain
         $Identity
     )
 
-    # Find all direct reports for identity
-    Get-QADUser -Manager $Identity | ForEach-Object {
+    $pending = [System.Collections.Generic.Queue[string]]::new()
+    $seen = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
 
-        # Output direct report
-        $_
+    # Mark the starting manager as seen so a cycle cannot return that manager.
+    $pending.Enqueue($Identity)
+    $null = $seen.Add($Identity)
 
-        # Call function on each report
-        Get-ReportChain -Identity $_
+    while ($pending.Count -gt 0)
+    {
+        $query = @{
+            Manager     = $pending.Dequeue()
+            SizeLimit   = 0
+            ErrorAction = 'Stop'
+        }
+
+        foreach ($report in (Get-QADUser @query))
+        {
+            if ($seen.Add($report.DN))
+            {
+                $pending.Enqueue($report.DN)
+                $report
+            }
+        }
     }
 }
 
-Get-ReportChain -Identity $managerUser
+$managerDn = 'CN=CEO,OU=Users,DC=automation,DC=lab'
+Get-ReportChain -Identity $managerDn
 ```
 
-As you can see function is really simple, it will accept a user identity as input and will use recursion to find all **direct** and **indirect** reports of the user.
+`SizeLimit = 0` removes the cmdlet’s result cap. The queue walks the chain a level at a time, and the set of visited distinguished names prevents duplicate output.
 
 This approach served me very well and I've been using it in my automation solutions for quite some time. Only drawback is, as I already mentioned, for this to work is you will need access to Active Roles cmdlets.
 
@@ -116,7 +127,8 @@ If for some reason the active directory module is not available on the machine w
 # Windows ADSI example; use the same filter escaping as above
 $ceoUser = 'CN=ceo\, user,OU=Users,DC=automation,DC=lab'
 $escapedDn = $ceoUser.Replace('\', '\5c').Replace('*', '\2a').Replace('(', '\28').Replace(')', '\29').Replace([string][char]0, '\00')
-$searcher = [adsisearcher]"(manager:1.2.840.113556.1.4.1941:=$escapedDn)"
+$ldapFilter = "(&(objectCategory=person)(objectClass=user)(manager:1.2.840.113556.1.4.1941:=$escapedDn))"
+$searcher = [adsisearcher]$ldapFilter
 $results = $null
 try {
     $searcher.PageSize = 200
@@ -136,7 +148,7 @@ finally {
 }
 ```
 
-This Windows ADSI example returns selected properties as PowerShell objects. Paging requests result pages; it does not remove server time limits or make a query span every domain in a forest. Set the search root explicitly when the current domain is not the intended scope, and dispose both the result collection and searcher after use.
+This Windows ADSI example limits the search to user accounts and returns selected properties as PowerShell objects. Paging requests result pages; it does not remove server time limits or make a query span every domain in a forest. Set the search root explicitly when the current domain is not the intended scope, and dispose both the result collection and searcher after use.
 
 ## Closing thoughts - Which method to use
 
@@ -144,5 +156,5 @@ When developing some automation solution I try to use *native* tools as much as 
 
 As a personal suggestion I would say if the *AD Module* is available on the system go for [Method 2](https://singularvector.github.io/powershell/howto/identity%20management/Active-Directory-Get-Report-Chain/#get-management-report-chain---approach-2-the-native-way) which avoids client-side recursion with the added flexibility of PowerShell native cmdlets.
 
-**Note:** I have created a function called **Get-ReportChain**, described in [the companion article]({% post_url 2020-08-11-PowerShell-Get-Users-Manager %}). Earlier versions are also available in my **[IT-ToolBox Module](https://github.com/SingularVector/IT-ToolBox)**
+**Note:** The maintained [Get-ReportChain command in IT-ToolBox](https://github.com/SingularVector/IT-ToolBox/blob/master/Public/Get-ReportChain.ps1) uses the native ActiveDirectory module and the LDAP matching rule from Approach 2. It accepts a manager’s SAM account name, UPN or distinguished name and excludes the manager from the results. [The companion article]({% post_url 2020-08-11-PowerShell-Get-Users-Manager %}) describes the original version.
 {: .notice--primary}
