@@ -35,7 +35,7 @@
   .article-pagination strong { display: block; font-size: 0.8em; line-height: 1.5; }
 }
 .article-related {
-  .grid__wrapper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5em; }
+  .grid__wrapper { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5em; }
   .grid__wrapper .grid__item { float: none; width: 100%; margin: 0; clear: none; min-width: 0; }
   .archive__item-teaser { display: none; }
   .archive__item-title { margin-top: 0; font-size: 1em; line-height: 1.4; }

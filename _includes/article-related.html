@@ -1,24 +1,45 @@
-{% comment %}Prefer shared tags, then categories; fill remaining slots with recent posts.{% endcomment %}
-{% assign article_recommendations = '' | split: ',' %}
-{% assign article_recommendation_ids = '' | split: ',' %}
-{% assign article_passes = 'tags,categories,recent' | split: ',' %}
-{% for article_pass in article_passes %}
-  {% for candidate in site.posts %}
-    {% if article_recommendations.size >= 3 %}{% break %}{% endif %}
-    {% if candidate.id == page.id or candidate.hidden == true %}{% continue %}{% endif %}
-    {% if article_recommendation_ids contains candidate.id %}{% continue %}{% endif %}
-    {% assign article_matches = false %}
-    {% if article_pass == 'recent' %}{% assign article_matches = true %}{% else %}
-      {% for article_term in page[article_pass] %}
-        {% if candidate[article_pass] contains article_term %}{% assign article_matches = true %}{% break %}{% endif %}
-      {% endfor %}
-    {% endif %}
-    {% if article_matches %}
-      {% assign article_recommendations = article_recommendations | push: candidate %}
-      {% assign article_recommendation_ids = article_recommendation_ids | push: candidate.id %}
+{% comment %}Require a shared subject tag. Prefer candidates in a shared category, then use post order within each group.{% endcomment %}
+{% assign broad_article_tags = 'automation,devops,engineering,git,howto,linux,powershell,powershell basics,powershell core,powershell tips,python,rhcsa,scripts,tips,troubleshooting,version-control,windows' | split: ',' %}
+{% assign article_subject_tags = '' | split: ',' %}
+{% for tag in page.tags %}
+  {% assign normalized_tag = tag | downcase %}
+  {% unless broad_article_tags contains normalized_tag %}
+    {% assign article_subject_tags = article_subject_tags | push: normalized_tag %}
+  {% endunless %}
+{% endfor %}
+
+{% assign same_category_matches = '' | split: ',' %}
+{% assign other_category_matches = '' | split: ',' %}
+{% if article_subject_tags.size > 0 %}
+  {% assign related_candidates = site.posts | where_exp: 'post', 'post.published != false' | where_exp: 'post', 'post.hidden != true' | where_exp: 'post', 'post.date <= site.time' %}
+  {% for candidate in related_candidates %}
+    {% if candidate.url == page.url %}{% continue %}{% endif %}
+    {% assign has_shared_subject = false %}
+    {% for tag in candidate.tags %}
+      {% assign normalized_tag = tag | downcase %}
+      {% if article_subject_tags contains normalized_tag %}
+        {% assign has_shared_subject = true %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+    {% unless has_shared_subject %}{% continue %}{% endunless %}
+
+    {% assign has_shared_category = false %}
+    {% for category in page.categories %}
+      {% if candidate.categories contains category %}
+        {% assign has_shared_category = true %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+    {% if has_shared_category %}
+      {% assign same_category_matches = same_category_matches | push: candidate %}
+      {% if same_category_matches.size == 2 %}{% break %}{% endif %}
+    {% elsif other_category_matches.size < 2 %}
+      {% assign other_category_matches = other_category_matches | push: candidate %}
     {% endif %}
   {% endfor %}
-{% endfor %}
+{% endif %}
+{% assign article_recommendations = same_category_matches | concat: other_category_matches | slice: 0, 2 %}
 {% if article_recommendations.size > 0 %}
 <section class="page__related article-related" aria-labelledby="article-related-title">
   {% include before-related.html %}
