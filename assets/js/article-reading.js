@@ -6,23 +6,11 @@
   // This post-specific control owns copy feedback; leave non-post theme behavior alone.
   window.enable_copy_code_button = false;
   var desktop = window.matchMedia('(min-width: 1024px)');
-  var author = document.querySelector('.sidebar--post .article-author');
-  var authorToggle = author && author.querySelector('.article-author__toggle');
   var toc = article.querySelector('.article-toc');
 
   function updateLayout() {
-    if (authorToggle) {
-      author.classList.add('is-enhanced');
-      author.classList.remove('is-expanded');
-      authorToggle.hidden = desktop.matches;
-      authorToggle.setAttribute('aria-expanded', 'false');
-    }
     if (toc) toc.open = desktop.matches;
   }
-  if (authorToggle) authorToggle.addEventListener('click', function () {
-    var expanded = author.classList.toggle('is-expanded');
-    authorToggle.setAttribute('aria-expanded', String(expanded));
-  });
   if (desktop.addEventListener) desktop.addEventListener('change', updateLayout);
   else desktop.addListener(updateLayout);
   updateLayout();
