@@ -65,12 +65,9 @@
 
     var cards = document.createDocumentFragment();
 
-    selected.forEach(function (card, index)
+    selected.forEach(function (card)
     {
-        var copy = card.cloneNode(true);
-
-        copy.querySelector('[data-feature-number]').textContent = String(index + 1).padStart(2, '0');
-        cards.appendChild(copy);
+        cards.appendChild(card.cloneNode(true));
     });
 
     // Build everything before replacing the static links. Unsupported browsers

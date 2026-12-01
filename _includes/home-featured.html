@@ -2,7 +2,7 @@
 Only explicitly featured, published posts available at build time enter the pool.
 Render three links without JavaScript; the browser rotates the selection daily.
 {% endcomment %}
-{% assign featured_posts = site.posts | where: 'featured', true | where_exp: 'post', 'post.published != false' | where_exp: 'post', 'post.date <= site.time' | sort: 'url' %}
+{% assign featured_posts = site.posts | where: 'featured', true | where_exp: 'post', 'post.published != false' | where_exp: 'post', 'post.hidden != true' | where_exp: 'post', 'post.date <= site.time' | sort: 'url' %}
 {% if featured_posts.size > 0 %}
   {% assign featured_selection = '' | split: ',' %}
   {% assign featured_topics = '' | split: ',' %}
@@ -24,20 +24,16 @@ Render three links without JavaScript; the browser rotates the selection daily.
   {% endif %}
   <section class="home-section" aria-labelledby="featured-heading">
     <div class="home-section-heading">
-      <div>
-        <p class="home-eyebrow">A FEW GOOD STARTING POINTS</p>
-        <h2 id="featured-heading">From the workbench</h2>
-      </div>
-      <span class="home-section-note">Selected guides</span>
+      <h2 id="featured-heading">From the workbench</h2>
     </div>
     <div class="home-feature-grid" id="workbench-selection">
       {% for featured_post in featured_selection %}
-        {% include home-feature-card.html post=featured_post position=forloop.index %}
+        {% include home-feature-card.html post=featured_post %}
       {% endfor %}
     </div>
     <template id="workbench-pool">
       {% for featured_post in featured_posts %}
-        {% include home-feature-card.html post=featured_post position=forloop.index %}
+        {% include home-feature-card.html post=featured_post %}
       {% endfor %}
     </template>
   </section>
