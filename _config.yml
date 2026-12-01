@@ -121,6 +121,8 @@ analytics:
 author:
   name             : "SingularVector"
   avatar           : "/assets/images/site/logo.jpg" # path of avatar image, e.g. "/assets/images/bio-photo.jpg"
+  avatar_width     : 600
+  avatar_height    : 600
   bio              : "Systems and infrastructure engineer with 25+ years of experience across Windows, Linux and identity. I build automation that makes complex environments easier to run, maintain and understand."
   location         : "PID 0"
   email            : "singularvector@tuta.com"

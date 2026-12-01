@@ -16,6 +16,8 @@ last_modified_at: 2026-12-01
 
 Replace `C:\TestCleanup` with your folder and run this in PowerShell. It previews which `.log` files were last modified more than 30 days ago and would be deleted.
 
+[Download the PowerShell script]({{ '/assets/code/powershell/Remove-OldFiles.ps1' | relative_url }})
+
 ```powershell
 $folder = 'C:\TestCleanup'
 $pattern = '*.log'
@@ -48,8 +50,6 @@ foreach ($file in $oldFiles)
     Remove-Item @removal
 }
 ```
-
-[Download the PowerShell script]({{ '/assets/code/powershell/Remove-OldFiles.ps1' | relative_url }})
 
 ## From preview to deletion
 
