@@ -6,28 +6,8 @@
       <button class="article-author__toggle" type="button" aria-expanded="false" aria-controls="article-author-profile" hidden>About the author</button>
       <div id="article-author-profile">{% include author-profile.html locale=locale %}</div>
     </div>
-    <script>
-      (function (author) {
-        var toggle = author.querySelector('.article-author__toggle');
-        var desktop = window.matchMedia('(min-width: 1024px)');
-
-        function resetAuthorPanel() {
-          author.classList.remove('is-expanded');
-          toggle.hidden = desktop.matches;
-          toggle.setAttribute('aria-expanded', 'false');
-        }
-
-        toggle.addEventListener('click', function () {
-          toggle.setAttribute('aria-expanded', String(author.classList.toggle('is-expanded')));
-        });
-        if (desktop.addEventListener) desktop.addEventListener('change', resetAuthorPanel);
-        else desktop.addListener(resetAuthorPanel);
-
-        // Set the compact layout before the parser reaches the article.
-        author.classList.add('is-enhanced');
-        resetAuthorPanel();
-      })(document.currentScript.previousElementSibling);
-    </script>
+    {% comment %}Run before the parser reaches the article to avoid shifting it on mobile.{% endcomment %}
+    <script src="{{ '/assets/js/article-author.js' | relative_url }}"></script>
     {% else %}{% include author-profile.html locale=locale %}{% endif %}{% endif %}
   {% if page.sidebar %}
     {% for s in page.sidebar %}
