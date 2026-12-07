@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="336" viewBox="0 0 720 336" role="img" aria-labelledby="title desc">
+  <title id="title">Five fields in a personal crontab</title>
+  <desc id="desc">30 is the minute, 8 the hour, the two asterisks match any day of month and month, and 1–5 means Monday to Friday. The script path follows the schedule.</desc>
+  <style>
+    .label { font: 19px system-ui, sans-serif; fill: #aabccd; }
+    .value { font: bold 32px monospace; fill: #91ded2; }
+    .command { font: 25px monospace; fill: #eef4fa; }
+  </style>
+  <rect width="720" height="336" rx="20" fill="#222731"/>
+  <g fill="#2b3441" stroke="#415263">
+    <rect x="24" y="28" width="126" height="150" rx="12"/>
+    <rect x="160" y="28" width="126" height="150" rx="12"/>
+    <rect x="296" y="28" width="126" height="150" rx="12"/>
+    <rect x="432" y="28" width="126" height="150" rx="12"/>
+    <rect x="568" y="28" width="128" height="150" rx="12"/>
+    <rect x="24" y="198" width="672" height="110" rx="12"/>
+  </g>
+  <g text-anchor="middle" class="value">
+    <text x="87" y="89">30</text><text x="223" y="89">8</text>
+    <text x="359" y="89">*</text><text x="495" y="89">*</text>
+    <text x="632" y="89">1-5</text>
+  </g>
+  <g text-anchor="middle" class="label">
+    <text x="87" y="131">Minute</text><text x="223" y="131">Hour</text>
+    <text x="359" y="131">Day of<tspan x="359" dy="23">month</tspan></text>
+    <text x="495" y="131">Month</text>
+    <text x="632" y="131">Day of<tspan x="632" dy="23">week</tspan></text>
+  </g>
+  <text class="label" x="46" y="236">Command</text>
+  <text class="command" x="46" y="276">/home/singularvector/bin/report.sh</text>
+</svg>
