@@ -1,7 +1,7 @@
 ---
 title: "Terraform State: The Configuration Is Only Half the Story"
 slug: terraform-state-configuration-is-only-half-the-story
-date: 2026-12-11
+date: 2026-12-18
 categories:
   - DevOps
 tags:

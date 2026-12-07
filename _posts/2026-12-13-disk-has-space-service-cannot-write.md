@@ -1,7 +1,7 @@
 ---
 title: "The Disk Has Space. Why Can't the Service Write?"
 slug: disk-has-space-service-cannot-write
-date: 2026-12-09
+date: 2026-12-13
 categories:
   - Linux
 tags:

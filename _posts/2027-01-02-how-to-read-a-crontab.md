@@ -1,6 +1,6 @@
 ---
 title: "How to Read a Crontab on Linux"
-date: 2026-12-19
+date: 2027-01-02
 categories:
   - Linux
 tags:

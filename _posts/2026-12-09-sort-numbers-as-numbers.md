@@ -1,7 +1,7 @@
 ---
 title: "Why Does sort Put 10 Before 2?"
 slug: sort-numbers-as-numbers
-date: 2026-12-08
+date: 2026-12-09
 categories:
   - Linux
 tags:

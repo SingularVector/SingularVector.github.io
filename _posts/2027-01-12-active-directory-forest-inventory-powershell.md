@@ -1,7 +1,7 @@
 ---
 title: "Does Your Active Directory Inventory Cover the Whole Forest?"
 slug: active-directory-forest-inventory-powershell
-date: 2026-12-21
+date: 2027-01-12
 description: "Generate a standalone Active Directory inventory with PowerShell and see which domains contributed to the report."
 categories:
   - PowerShell

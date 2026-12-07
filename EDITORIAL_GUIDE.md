@@ -17,6 +17,7 @@ A post should leave the reader able to explain a behaviour, solve a problem, mak
 - Sound like an experienced colleague walking through something worth understanding. Use concrete situations and plain English.
 - Start close to the problem: the script someone else needs to run, an ambiguous report, an unexpected command result, a configuration choice with consequences. Avoid broad openings about the importance of technology or automation.
 - Use first person for supplied experience and genuine author judgements. Make invented examples explicitly hypothetical. Do not create autobiographical details to make an opening livelier.
+- When the author gives you the real story behind a tool, keep the workaround they considered, where it fell short and what they needed to show. In the CSV comparison draft, looking through thousands of log lines could uncover a change, but the author needed evidence of the old and new values. That detail gives the reader a reason to care about the script before seeing the first command.
 - Explain what changed, why it mattered and what the result tells us. Keep the technical detail needed to understand the decision; move reference material to the source or documentation.
 - Let a little humour arise from the situation. A small aside or occasional `:)` can fit. Do not sprinkle jokes, emojis or forced friendliness through every section.
 - Keep useful personal additions when proofreading. Correct spelling and clarity without polishing all the author's character out of the text.
@@ -101,6 +102,8 @@ Screenshots must represent the current implementation. Label mock reports and sy
 Use links where they help the reader continue: a previous explanation, the implementation, official documentation or a prerequisite. A short Further Reading list is useful when it adds something; link volume is not a goal.
 
 ## Drafts and publication
+
+Schedule new articles at a weekly pace. Choose an open date around the existing queue and skip Italian public holidays, Christmas Eve and New Year's Eve.
 
 Draft first unless the user explicitly requests publication preparation. Use the requested location, or `_drafts/` by default. If a draft lives under `_posts/`, keep `published: false` until the user approves scheduling or publication.
 

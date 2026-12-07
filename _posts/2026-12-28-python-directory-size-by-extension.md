@@ -1,6 +1,6 @@
 ---
 title: "How to Total File Sizes by Extension in Python"
-date: 2026-12-14
+date: 2026-12-28
 categories:
   - Python
 tags:

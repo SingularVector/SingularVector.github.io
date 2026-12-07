@@ -1,6 +1,6 @@
 ---
 title: "Populate an Active Directory Lab with PowerShell"
-date: 2026-12-17
+date: 2027-01-07
 categories:
   - Identity_Management
   - PowerShell
