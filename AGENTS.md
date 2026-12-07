@@ -6,6 +6,7 @@ These instructions apply throughout this repository. Before writing, revising or
 
 - This is the SingularVector GitHub Pages blog. The checkout's historical directory name does not define the site's identity. Verify the current Git root, remote, configuration and working-tree state before editing.
 - Work in the repository. ZIP files, screenshots and snippets are derived outputs; they do not establish that an implementation has changed.
+- Always create and edit blog files directly in the user's local working checkout of this repository. Verify that the checkout is accessible before writing. If it cannot be reached, ask the user to open or connect it before creating files.
 - Preserve unrelated work and user edits. Read the actual article and relevant implementation before describing either. Do not rely on a previous chat's snapshot for current project status.
 - Keep changes focused. Prefer the existing theme, data files and static-site capabilities over new services, dependencies or infrastructure.
 - Do not commit, push, deploy or publish unless the user explicitly authorises that specific action for the current task. This applies to every change, including configuration, workflows and documentation. Requests to implement, fix or prepare changes do not authorise a commit; leave changes uncommitted for the user to review. Permission to commit does not by itself authorise pushing, deploying or publishing.
