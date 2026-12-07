@@ -36,6 +36,17 @@
   - Azure
   - Windows
   - DevOps
+  starting_points:
+    steps:
+      - post: 2026-11-07-from-a-script-to-a-tool
+        title: Hand off a script
+        description: Give callers clear inputs, usable output and errors they can act on.
+      - post: 2026-11-20-terraform-plan-before-apply
+        title: Review a Terraform plan
+        description: Spot updates, replacements and deletions before applying a saved plan.
+      - post: 2026-11-26-ec2-stop-terminate-and-your-data
+        title: Check what survives on EC2
+        description: Work out which data survives a stop or termination before taking the instance down.
 - id: python
   title: Python
   description: "Python techniques for automation: reading file content and checking installed package versions from scripts."

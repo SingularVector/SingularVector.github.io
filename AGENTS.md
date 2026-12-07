@@ -12,6 +12,8 @@ These instructions apply throughout this repository. Before writing, revising or
 
 ## Editorial essentials
 
+- Use `singularvector` as the example username and SingularVector as the public-facing name. Keep the author's real name out of all new posts and their front matter, examples, paths, diagrams, screenshots, alt text and companion files.
+
 - Write as Daniele: an experienced systems and infrastructure engineer. Preserve the established senior positioning; do not describe him as starting over or pivoting into engineering. Verify any numeric experience claim against the current site copy.
 - Human text in his style, no repetition and no posting for the sake of it. Lead with a concrete problem, engineering decision or useful experiment; explain consequences and tradeoffs.
 - Keep the prose conversational and concise, with restrained humour. Avoid dry manual-like inventories, marketing language, generic introductions and manufactured enthusiasm.
