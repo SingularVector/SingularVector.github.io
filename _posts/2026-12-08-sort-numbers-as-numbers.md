@@ -125,17 +125,9 @@ The job names move with their counts. `-k` chooses **what to compare**; `-n` cho
 
 Our sample has no header and no spaces inside the job names. A longer name such as `daily backup` would occupy two fields, so check the actual input before counting columns.
 
-## Try It on /etc/passwd
+## Try Sorting by User ID
 
-On Linux, try sorting the local account file:
-
-```bash
-sort /etc/passwd
-```
-
-You can pipe the file through `cat`, but `sort` can read it directly. The output looks like it is sorted by username because each line starts with the username. That also explains the result when every username is lowercase. Plain `sort` compares the whole line as text, starting at the left.
-
-Imagine the file contained these two entries:
+Suppose the Linux account file, `/etc/passwd`, contains these two entries:
 
 ```text
 alice:x:1002:1002:Alice:/home/alice:/bin/bash
@@ -149,7 +141,7 @@ Plain `sort` puts Alice first. To put Bob first by sorting on the user ID (UID),
 sort -t ':' -k 3,3 -n /etc/passwd
 ```
 
-`-k 3,3` starts and ends at the UID, and `-n` puts the smaller number first. In our two-line example, that means Bob's `1001` comes before Alice's `1002`. Both commands display the result and leave the file alone.
+`-k 3,3` starts and ends at the UID, and `-n` puts the smaller number first. In our two-line example, that means Bob's `1001` comes before Alice's `1002`. The command displays the result and leaves the file alone.
 
 ### Further Reading
 

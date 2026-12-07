@@ -30,10 +30,9 @@ git log --oneline --graph --decorate HEAD origin/main
 * 131da0e Initial commit
 ```
 
-Save the current commit hash in a shell variable so you can refer to it after the rebase.
+Note the hash of your local commit before rebasing. Here it’s `03f98ce`.
 
 ```bash
-before_rebase=$(git rev-parse HEAD)
 git pull --rebase origin main
 ```
 
@@ -49,10 +48,10 @@ The README commit kept its hash. Git replayed the logging change on top of it, c
 
 ## Check what changed in the patch
 
-The log shows the new parent and hash. To compare the change itself with what you had before, use `git range-diff`. The `^!` suffix selects just that one commit on each side.
+To compare the patches, give `git range-diff` the old hash followed by the new one. Replace the hashes below with the ones from your own logs. The `^!` suffix selects just that one commit on each side.
 
 ```bash
-git range-diff "${before_rebase}^!" 'HEAD^!'
+git range-diff '03f98ce^!' '0121b6c^!'
 ```
 
 ```text
@@ -60,5 +59,3 @@ git range-diff "${before_rebase}^!" 'HEAD^!'
 ```
 
 The `=` means Git found an equivalent patch. If you resolved a conflict and changed the patch in the process, look for a `!` and read the differences below it. If you already rebased without saving the old hash, [Git Recovery Without Panic]({{ '/git/version-control/git-recovery-without-panic/#i-reset-the-branch-and-now-my-commit-is-gone' | relative_url }}) shows how to find an earlier commit with `git reflog`.
-
-Once you’ve reviewed the result, `git push origin main` can advance the remote branch normally if it’s still at the README commit.

@@ -46,7 +46,6 @@ $lab = @{
 }
 
 $expected = .\scripts\New-ADLabDataset.ps1 @lab
-$expected | ConvertTo-Json -Depth 5 | Set-Content -Path ./svlab-expected.json
 ```
 
 The script checks the target domain before writing. On a fresh run, it creates 24 employees across the three departments and one Operations contractor. It generates display names for all 25 users and picks titles for the 18 staff from department-specific lists. Each head, lead and contractor has a fixed title. The new accounts start disabled. Stable logon names such as `svlab-eng-01` let you query the same role in the fixture even when a different seed gives it a different display name.
@@ -88,6 +87,12 @@ Get-ADGroupMember -Server $server -Identity 'SVLab-FileReaders' |
 
 Get-ADGroupMember -Server $server -Identity 'SVLab-FileReaders' -Recursive |
     Select-Object SamAccountName
+```
+
+For an optional reference, save the expected results returned by the seed command:
+
+```powershell
+$expected | ConvertTo-Json -Depth 5 | Set-Content -Path ./svlab-expected.json
 ```
 
 Compare the names with `FileReadersDirect` and `FileReadersExpanded` in the JSON file. The manifest describes the intended fixture. The commands read the current directory, including any extra memberships you added. For the LDAP version, see [how to query nested group membership]({% post_url 2020-08-12-Get-User-Group-Membership %}).

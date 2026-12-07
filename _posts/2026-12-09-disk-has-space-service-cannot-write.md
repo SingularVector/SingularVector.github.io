@@ -36,11 +36,12 @@ For a closer look at the template and temporary-directory cleanup, see [mktemp: 
 {% endif %}
 
 ```bash
-# Create a unique directory (-d), replacing XXXXXX with random characters.
-# Use TMPDIR if it is set and non-empty; otherwise use /tmp.
-# Capture the created directory's path in lab with $(...).
-lab=$(mktemp -d "${TMPDIR:-/tmp}/sv-write-lab.XXXXXX")
+lab=$(mktemp -d)
+```
 
+`$(...)` stores the path printed by `mktemp` in `lab`. If that command reports an error, stop here. Once it succeeds, run the next block in the same terminal.
+
+```bash
 mkdir "$lab/logs"
 chmod 700 "$lab/logs"
 

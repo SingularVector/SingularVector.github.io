@@ -20,6 +20,8 @@ It runs at **08:30, Monday to Friday**. The trick is knowing where the schedule 
 
 On Linux, **cron** runs scheduled commands. A **crontab** is the table that tells it what to run and when. These examples use the format of a personal crontab, where the command runs as the user who owns the table.
 
+**Cronie** is an implementation of cron used on distributions such as Fedora. It provides `crond`, the background service that runs scheduled jobs, and `crontab`, the command you use to manage your schedule. The five fields shown here are common across traditional cron implementations. For implementation-specific options, check the manual on your system.
+
 ## Read the five fields
 
 ![The schedule 30 8 * * 1-5 means minute 30, hour 8, any day of the month, any month, and Monday to Friday. The script path is the command.]({{ '/assets/images/crontab/five-fields.svg' | relative_url }})
@@ -43,8 +45,6 @@ An asterisk means **any value in this field**. Here the two asterisks let the jo
 ```
 
 In the minute field, `*/15` selects minutes **00, 15, 30 and 45** of every hour. If you add the entry at 08:07, the next matching time is 08:15. Cron matches the clock, so there's no need to count 15 minutes from when you saved the entry.
-
-**Cronie** is an implementation of cron used on distributions such as Fedora. It provides `crond`, the background service that runs scheduled jobs, and `crontab`, the command you use to manage your schedule. The five fields shown here are common across traditional cron implementations. For implementation-specific options, check the manual on your system.
 
 One detail worth knowing with Cronie. If you restrict **both** the day of month and the day of week, either day field can match. For example, `0 8 1 * 1` runs at 08:00 on the first of each month **and** every Monday. With one day field set to `*`, the other one supplies the restriction, as in the weekday example above.
 

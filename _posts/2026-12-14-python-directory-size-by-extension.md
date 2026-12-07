@@ -16,7 +16,7 @@ The first version of `dirscan.py` lists each file with its extension and size, t
 
 ## Start with Four Files
 
-Imagine a directory named `scan-demo` with the following file sizes:
+For this example, create a directory named `scan-demo` and put these four files in it. Any contents will do. The sizes below are the sample values used in the output.
 
 | File | Bytes |
 | --- | ---: |
@@ -25,17 +25,11 @@ Imagine a directory named `scan-demo` with the following file sizes:
 | `export.csv` | 512 |
 | `README` | 64 |
 
-From the directory that contains `dirscan.py` and `scan-demo`, run:
-
-```bash
-python3 dirscan.py scan-demo
-```
-
-The script prints four rows and a grand total of 3,648 bytes, displayed as `3.5625 KiB`. To answer the question about file types, I want to see 3,072 bytes for logs, 512 for CSV and 64 for files without an extension.
+With these sizes, the two logs account for 3,072 bytes, the CSV for 512 and the file without an extension for 64.
 
 ## Keep a Total for Each Extension
 
-Run this example from the same directory. `Path("scan-demo")` points to the directory relative to where you run Python. `iterdir()` visits its immediate entries, and `is_file()` keeps the files.
+Run this example from the directory that contains `scan-demo`. `Path("scan-demo")` points to the directory relative to where you run Python. `iterdir()` visits its immediate entries, and `is_file()` keeps the files.
 
 ```python
 from pathlib import Path
@@ -58,7 +52,7 @@ for extension, size_bytes in sorted(bytes_by_extension.items()):
 
 `entry.suffix` gives you the last extension, including the dot. For `worker.LOG`, lowercasing gives `.log`. For `README`, the empty suffix becomes `(no extension)`.
 
-The dictionary holds a running total for each extension. The first time we see `.log`, `get(extension, 0)` starts at zero. When the next log comes along, the same lookup gives us the bytes already counted. The print loop sorts alphabetically so the output is easy to compare between runs.
+The dictionary holds a running total for each extension. The first time we see `.log`, `get(extension, 0)` starts at zero. When the next log comes along, the same lookup gives us the bytes already counted. The print loop sorts alphabetically so the output is easy to compare between runs. Your byte counts will reflect the files you created.
 
 ```text
 (no extension): 64 bytes
