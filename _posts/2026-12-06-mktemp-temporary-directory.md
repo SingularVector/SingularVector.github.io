@@ -9,63 +9,40 @@ tags:
   - scripting
   - linux
   - temporary-files
-description: "Create a private temporary directory with mktemp, understand its filename template, and clean up a Bash script's workspace when it exits."
+description: "Create a private temporary directory with mktemp and have your Bash script clean it up when it exits."
 ---
 
 A script needs somewhere to unpack an archive or prepare a report. `/tmp/report` sounds reasonable, until another run uses the same directory. Or yesterday's files are still there, patiently waiting to become today's input.
 
 We could keep inventing directory names, but there is a command for that already :)
 
-## Let mktemp Create It
+## Create a temporary directory
 
-[`mktemp`](https://man7.org/linux/man-pages/man1/mktemp.1.html) creates a temporary file or directory and prints its path. With `-d`, we get a directory:
+Run this in your terminal:
 
 ```bash
 mktemp -d
 ```
 
-On Linux, this prints the path of a newly created directory under `TMPDIR`, or under `/tmp` if `TMPDIR` is unset or empty. Keep that path if you want to look inside. When you're done with this empty practice directory, run `rmdir` with the exact path that was printed.
+The `-d` makes a directory. Each call creates a new one and prints its path. Try it twice and you’ll see two different paths. When you’re done, use `rmdir` with each printed path to remove the empty directories.
 
-Importantly, the command **creates** the directory; it does not just suggest an unused name. Ordinary permissions make it private to its owner, subject to any stricter `umask`. The parent directory must already exist and be writable.
+## Clean it up when the script exits
 
-That solves the shared-name problem. It does not make the contents disappear when we finish.
-
-## Give the Workspace an Exit Plan
-
-In a standalone **Bash script on Linux**, use `$(...)` to capture the path in `work_dir`. A template such as `sv-report.XXXXXX` gives the directory a recognisable prefix. `mktemp` replaces the Xs with random characters.
-
-Check that creation succeeded before registering cleanup. Save this as a script and run it with `bash`; it contains `exit`, so do not paste it into your interactive shell as a single block.
+In a script, capture the path with `$(...)` so you can use it again. Save this example as `report.sh` and run it with `bash report.sh`.
 
 ```bash
 #!/usr/bin/env bash
 
-# Stop before doing any work if a temporary directory cannot be created.
-if ! work_dir=$(mktemp -d -t sv-report.XXXXXX)
-then
-    printf 'Could not create the temporary workspace.\n' >&2
-    exit 1
-fi
+work_dir=$(mktemp -d) || exit 1
+trap 'rm -rf -- "$work_dir"' EXIT
 
-# Remove only this run's workspace; keep work_dir unchanged after creation.
-cleanup()
-{
-    rm -rf -- "$work_dir"
-}
-
-trap cleanup EXIT
-
-# Stand-in for the report preparation work.
-printf 'Report prepared\n' > "$work_dir/report.txt"
+echo "Report prepared" > "$work_dir/report.txt"
 cat "$work_dir/report.txt"
 ```
 
-The `-t` option treats the template as a name inside the temporary directory rather than a path in the current directory. The `if` checks whether creation succeeded. `>&2` sends the failure message to standard error. We register the `EXIT` trap only after obtaining a valid path.
+If `mktemp` fails, `|| exit 1` stops the script before it tries to use the directory. Once creation succeeds, `trap` tells Bash to run the cleanup command on exit. The outer single quotes leave `$work_dir` for Bash to expand when the trap runs, so keep that variable pointing to the directory you created.
 
-The trap calls `cleanup` when Bash exits, including through an explicit `exit`. The quotes preserve the path as one argument, and `--` ends option parsing for `rm`. The recursive removal is deliberate: this directory holds only the scratch files created by this run. Do not repoint the variable at a shared directory.
-
-An `EXIT` trap cannot handle every interruption, including `SIGKILL` or a machine crash. It also removes our workspace after an ordinary failed run, so copy out anything needed for diagnosis before exiting.
-
-Temporary means disposable, not automatically deleted. Let `mktemp` create the workspace, check that it succeeded, and make its lifetime explicit.
+The cleanup deletes the temporary directory and its contents. The double quotes keep the path together, and `--` marks the end of the options to `rm`. If you want to keep the report, copy it somewhere permanent before the script exits. A crash or forced kill can leave the directory behind.
 
 ### Further Reading
 
