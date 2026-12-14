@@ -107,6 +107,11 @@ That slash is useful when your intention is “put this file inside an existing 
 
 Before copying, decide whether you want the directory or its contents, whether hidden entries must be included, and whether the destination already exists. Then inspect the resulting level with `ls -a`. A successful command is only useful if it copied what you meant.
 
+{% assign filesystem_article = site.posts | where_exp: 'post', 'post.published != false' | where_exp: 'post', 'post.hidden != true' | where_exp: 'post', 'post.date <= site.time' | where: 'slug', 'which-filesystem-holds-your-files' | first %}
+{% if filesystem_article %}
+If you're copying files to make more room before removing the originals, [check which filesystem holds the source and destination]({{ filesystem_article.url | relative_url }}) first.
+{% endif %}
+
 ### References
 
 - [GNU Coreutils: cp](https://www.gnu.org/software/coreutils/manual/html_node/cp-invocation.html)

@@ -107,6 +107,11 @@ There is a further wrinkle after deletion: [hard links and open files can keep s
 
 These checks establish which filesystem to investigate. They do not identify the largest files or prove that a write failure is caused by space rather than permissions, quotas or another constraint. The useful first step is smaller: before deciding what to remove or relocate, make sure the proposed change would affect the filesystem that needs it.
 
+{% assign permissions_article = site.posts | where_exp: 'post', 'post.published != false' | where_exp: 'post', 'post.hidden != true' | where_exp: 'post', 'post.date <= site.time' | where: 'slug', 'disk-has-space-service-cannot-write' | first %}
+{% if permissions_article %}
+If the filesystem has plenty of space but the service still cannot write, [check what the service account can actually access]({{ permissions_article.url | relative_url }}).
+{% endif %}
+
 ### Further Reading
 
 - [GNU df: filesystem space usage](https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html)

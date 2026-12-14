@@ -42,6 +42,8 @@
       description: Check directory levels and hidden files before trusting a copy.
     - post: 2026-12-05-which-filesystem-holds-your-files
       description: Identify the filesystem behind a directory before trying to reclaim space.
+    - post: 2026-12-13-disk-has-space-service-cannot-write
+      description: Distinguish available space from the permissions a service needs to write.
 
 - id: script-to-tool
   title: From a useful script to dependable automation
