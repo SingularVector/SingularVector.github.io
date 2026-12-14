@@ -1,6 +1,6 @@
 ---
 title: "What Did Git Rebase Change?"
-date: 2027-01-17
+date: 2027-01-09
 categories:
   - git
   - version-control

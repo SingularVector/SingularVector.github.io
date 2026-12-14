@@ -37,6 +37,6 @@
 - title: Compare-CsvByKey
   kind: PowerShell 7 script
   description: Match CSV records by a unique ID and report added, removed and changed values without modifying the input files.
-  post: 2026-12-23-compare-two-csv-files-in-powershell-by-id
+  post: 2026-12-18-compare-two-csv-files-in-powershell-by-id
   source_url: https://github.com/SingularVector/PowerShell-Functions/tree/master/utilities/Compare-CsvByKey
   source_label: Source and sample CSVs

@@ -25,7 +25,7 @@ These instructions apply throughout this repository. Before writing, revising or
 
 ## Publication and links
 
-- For new articles, plan on one post per week. Choose an open date around the existing queue and skip Italian public holidays, Christmas Eve and New Year's Eve.
+- For new articles, favour a natural, varied publication cadence, usually two to five days between posts when enough worthwhile material is ready. Space and group related articles deliberately, vary topics where appropriate, and skip Italian public holidays, Christmas Eve and New Year's Eve. Leave longer gaps rather than publish filler.
 
 - Default new work to an unpublished draft. Follow an explicitly requested file location; otherwise use `_drafts/`. A draft stored in `_posts/` must have `published: false` until scheduling/publication is authorised.
 - For approved dated posts, use the existing `YYYY-MM-DD-descriptive-slug.md` convention and matching front-matter date in Europe/Zurich. The existing Pages workflow rebuilds daily; use that workflow for publishing rather than creating separate per-article tasks. See README.md for manual dispatch and deployment checks.

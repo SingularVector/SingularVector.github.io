@@ -1,6 +1,6 @@
 ---
 title: "My PowerShell Script Works Manually. Why Can't It Find Its Files?"
-date: 2027-01-24
+date: 2027-01-17
 categories:
   - PowerShell
 tags:

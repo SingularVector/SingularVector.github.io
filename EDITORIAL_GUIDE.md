@@ -103,7 +103,7 @@ Use links where they help the reader continue: a previous explanation, the imple
 
 ## Drafts and publication
 
-Schedule new articles at a weekly pace. Choose an open date around the existing queue and skip Italian public holidays, Christmas Eve and New Year's Eve.
+Schedule new articles at a natural, varied pace, usually two to five days apart when enough worthwhile material is ready. Vary the interval and topic mix deliberately, keep closely related follow-ups in a sensible sequence, and skip Italian public holidays, Christmas Eve and New Year's Eve. Longer gaps are preferable to publishing filler.
 
 Draft first unless the user explicitly requests publication preparation. Use the requested location, or `_drafts/` by default. If a draft lives under `_posts/`, keep `published: false` until the user approves scheduling or publication.
 
