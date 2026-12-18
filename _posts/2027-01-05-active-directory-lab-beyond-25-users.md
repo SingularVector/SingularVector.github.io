@@ -8,12 +8,12 @@ tags:
   - Active Directory
   - lab automation
   - PowerShell
-description: "Use the revamped Active Directory lab seeder to choose your account mix and test PowerShell reports against duplicate names, missing managers and empty groups."
+description: "Use the revamped Active Directory lab seeder to choose your account mix and test PowerShell reports against duplicate names, missing managers and geographic OUs."
 ---
 
 In [Populate an Active Directory Lab with PowerShell]({% post_url 2026-12-14-populate-active-directory-lab-with-powershell %}), I used 25 accounts to test a reporting chain and a nested group. That worked nicely. But suppose I want to test a report for employees without managers, or check what happens when two people have exactly the same name. I could edit the accounts by hand every time I rebuild the lab. I wrote the script to get out of that job in the first place :)
 
-So I updated `New-ADLabDataset.ps1`. You can now choose how many people to create, how many are contractors and how many employees should have no manager. I also added service accounts and an optional set of awkward records for testing reports. The original 25-user setup is still the default. The updated script is on [AD-Lab-Automation’s main branch](https://github.com/SingularVector/AD-Lab-Automation/blob/main/scripts/New-ADLabDataset.ps1).
+So I updated `New-ADLabDataset.ps1`. You can now choose how many people to create, how many are contractors and how many employees should have no manager. I also added service accounts and an optional set of awkward records for testing reports. The original 25-user setup is still the default. You can find the script in [AD-Lab-Automation](https://github.com/SingularVector/AD-Lab-Automation/blob/main/scripts/New-ADLabDataset.ps1).
 
 ## Choose who goes in the lab
 
@@ -76,4 +76,31 @@ The result includes the three department heads as well as the three staff member
 
 The extended dataset also gives you an Operations employee with a blank department, a Finance employee with a blank title and an empty group called `SVLab-Empty`. Try the recursive group query from the first article against that group as well as `SVLab-FileReaders`. Does your report still list the empty group when the membership query returns no users?
 
-I ran the updated script on my Windows AD lab with 516 accounts and got the same directory counts after a rerun. For most report changes I'd start with the smaller example above, pick the case I care about and see what the report does with it. The [repository README](https://github.com/SingularVector/AD-Lab-Automation#readme) has the full parameter list and setup.
+## Give the lab a few offices
+
+The simple layout works well when I want to check a report quickly. I added a geographic layout for a different question. If I start a search in London, what happens when the group or manager I need is in Zurich?
+
+For a fresh lab, add this to the same `$lab` settings **before** running the seeder. If you already ran the earlier example, use a fresh lab or restore your pre-seed snapshot first.
+
+```powershell
+$lab.Layout = 'Geographic'
+$expected = .\scripts\New-ADLabDataset.ps1 @lab
+```
+
+Under `SVLab/Sites`, the script creates Europe, America, Asia and Oceania with two cities in each region. Every city has its own `People/Employees`, `People/Contractors` and `Groups` OUs. The seed determines the distribution, and each person's `Office` matches their city. In extended mode the two Claras still land in the same London OU, so we can test the naming collision there too.
+
+Try listing the people under London, then look at the direct members of `SVLab-FileReaders`:
+
+```powershell
+$london = "OU=London,OU=Europe,OU=Sites,$($expected.RootOU)"
+
+Get-ADUser -Server $lab.Server -SearchBase $london -Filter * -Properties Office |
+    Select-Object SamAccountName, Office
+
+Get-ADGroupMember -Server $lab.Server -Identity 'SVLab-FileReaders' |
+    Select-Object SamAccountName, DistinguishedName
+```
+
+The first command stays under London. The second starts with a group in Zurich and returns the Engineering group from London's Groups OU, alongside the Engineering lead in Zurich. If a report needs to follow a relationship across city boundaries, this gives it a fixture to try.
+
+I tried this layout in my lab with 250 human accounts, including 30 contractors, and another 20 service accounts. In a separate run with the simple layout, I seeded 516 accounts and got the same directory counts after a rerun. For most report changes I'd start with the smaller example above, pick the case I care about and see what the report does with it. The [repository README](https://github.com/SingularVector/AD-Lab-Automation#readme) has the full parameter list and setup.
