@@ -11,7 +11,7 @@ tags:
 description: "Use the revamped Active Directory lab seeder to choose your account mix and test PowerShell reports against duplicate names, missing managers and geographic OUs."
 ---
 
-In [Populate an Active Directory Lab with PowerShell]({% post_url 2026-12-14-populate-active-directory-lab-with-powershell %}), I used 25 accounts to test a reporting chain and a nested group. That worked nicely. But suppose I want to test a report for employees without managers, or check what happens when two people have exactly the same name. I could edit the accounts by hand every time I rebuild the lab. I wrote the script to get out of that job in the first place :)
+In [Populate an Active Directory Lab with PowerShell]({% post_url 2026-12-14-populate-active-directory-lab-with-powershell %}), I used 25 accounts to test a reporting chain and a nested group. That worked nicely. But suppose I want to test a report for employees without managers, or check what happens when two people have exactly the same name. I could edit the accounts by hand every time I rebuild the lab but I wrote the script to get out of that job in the first place :)
 
 So I updated `New-ADLabDataset.ps1`. You can now choose how many people to create, how many are contractors and how many employees should have no manager. I also added service accounts and an optional set of awkward records for testing reports. The original 25-user setup is still the default. You can find the script in [AD-Lab-Automation](https://github.com/SingularVector/AD-Lab-Automation/blob/main/scripts/New-ADLabDataset.ps1).
 
