@@ -57,4 +57,9 @@ foreach ($file in $oldFiles)
 - **Which folders?** The scan starts with the top folder only. Add `Recurse = $true` to `$scan` to include subfolders. Hidden files are skipped by default.
 - **Ready to delete?** Review the paths printed by `-WhatIf`, then set `$preview = $false` and run the script again. It scans again and deletes the files that match at that point. If removal fails partway through, deletions already made still stand.
 
-If you need to clean up multiple folders with different retention periods, the [Remove-Old-Files release candidate](https://github.com/SingularVector/Remove-Old-Files/tree/feature/report-only-engine) builds on this idea. It adds [HTML reports and protected folders]({% post_url 2026-11-10-rebuilding-remove-oldfiles-start-with-the-rules %}) and [central SQL Server rules and execution history]({% post_url 2026-11-14-remove-oldfiles-when-a-report-becomes-a-delete %}). The short script above remains useful for a one-off cleanup.
+If you need to clean up multiple folders with different retention periods, the [Remove-Old-Files project](https://github.com/SingularVector/Remove-Old-Files) builds on this idea. It adds [HTML reports and protected folders]({% post_url 2026-11-10-rebuilding-remove-oldfiles-start-with-the-rules %}) and [central SQL Server rules and execution history]({% post_url 2026-11-14-remove-oldfiles-when-a-report-becomes-a-delete %}). The short script above remains useful for a one-off cleanup.
+
+{% assign retention_release = site.posts | where_exp: "post", "post.published != false" | where_exp: "post", "post.hidden != true" | where_exp: "post", "post.date <= site.time" | where: "slug", "remove-old-files-2-0" | first %}
+{% if retention_release %}
+[See Remove-Old-Files 2.0 in practice]({{ retention_release.url | relative_url }}) if you need to manage recurring cleanup jobs rather than run a one-off script.
+{% endif %}

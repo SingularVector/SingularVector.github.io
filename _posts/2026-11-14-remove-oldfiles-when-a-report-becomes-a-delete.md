@@ -44,7 +44,7 @@ A later successful execution no longer overwrites the previous failure. We can s
 
 ## Configure a Cleanup Job
 
-These examples use the 2.0 release candidate on the [project's development branch](https://github.com/SingularVector/Remove-Old-Files/tree/feature/report-only-engine). It requires Windows x64 and SQL Server. PowerShell 7.4 is the module's minimum version, but use 7.6 LTS for new installations, as [7.4 and 7.5 are out of support](https://learn.microsoft.com/en-us/lifecycle/products/powershell). Install the [SQL schema](https://github.com/SingularVector/Remove-Old-Files/blob/feature/report-only-engine/database/sqlserver/001_cleanup_schema.sql) in a disposable automation database first.
+These examples describe the rebuilt module, now prepared for version 2.0.0. See the [project repository](https://github.com/SingularVector/Remove-Old-Files) for the current version. It requires Windows x64 and SQL Server. PowerShell 7.4 is the module's minimum version, but use 7.6 LTS for new installations, as [7.4 and 7.5 are out of support](https://learn.microsoft.com/en-us/lifecycle/products/powershell). Install the [SQL schema](https://github.com/SingularVector/Remove-Old-Files/blob/29762114b648585b9e368a7cc8c2a1d66c7f0096/database/sqlserver/001_cleanup_schema.sql) in a disposable automation database first.
 
 Create the disposable test folder and add some old log files. From the repository root:
 
@@ -105,6 +105,11 @@ For unattended execution, the repository provides `Invoke-RetentionJob.ps1` for 
 
 The [first article]({% post_url 2026-11-10-rebuilding-remove-oldfiles-start-with-the-rules %}) covers file selection and HTML reporting. Here the point is that I can change the rules without editing or redistributing the cleanup code, and look back at the results when something goes wrong.
 
-The release candidate is still undergoing live SQL and scheduled-task validation. If you have a similar retention requirement, the [implementation guide](https://github.com/SingularVector/Remove-Old-Files/blob/feature/report-only-engine/docs/implementation-guide.md) covers setup, permissions and scheduling.
+The live SQL acceptance and on-demand Windows Task Scheduler tests passed in the December lab. Test the actual account, permissions and schedule before deploying.
 
-[Remove-Old-Files release candidate on GitHub](https://github.com/SingularVector/Remove-Old-Files/tree/feature/report-only-engine)
+{% assign retention_release = site.posts | where_exp: "post", "post.published != false" | where_exp: "post", "post.hidden != true" | where_exp: "post", "post.date <= site.time" | where: "slug", "remove-old-files-2-0" | first %}
+{% if retention_release %}
+[Read the 2.0 release article]({{ retention_release.url | relative_url }}) for the complete solution, its intended use and the lab results.
+{% endif %}
+
+[Remove-Old-Files on GitHub](https://github.com/SingularVector/Remove-Old-Files)

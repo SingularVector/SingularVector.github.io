@@ -56,6 +56,8 @@
       description: Inspect cleanup decisions and review the report before removing files.
     - post: 2026-11-14-remove-oldfiles-when-a-report-becomes-a-delete
       description: Centralise rules in SQL Server and keep the scheduled job simple.
+    - post: 2026-12-22-remove-old-files-2-0
+      description: Deploy the complete file retention solution and verify it under the Windows scheduler.
 
 - id: identity-queries
   title: Identity automation with an explicit scope
