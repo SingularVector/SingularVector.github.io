@@ -23,7 +23,7 @@ Unfortunately, that someone was me :)
 
 ## Keep the Idea, Make the Rules Clear
 
-I wanted to keep configuration outside the code and eventually replace the CSV with a SQL table. Before changing where the rules lived, though, I needed to be clear about what they meant.
+I wanted to keep configuration outside the code and replace the CSV with SQL Server rules. Before changing where the rules lived, though, I needed to be clear about what they meant.
 
 “Delete logs older than 30 days” sounds precise until you ask which timestamp counts. Creation time? Last write? What about a file exactly on the boundary?
 
@@ -33,7 +33,7 @@ Recursion needed the same attention. The old code could treat a nonempty `0` as 
 
 ## Look Before Removing Anything
 
-The module separates inspection from execution. Here is a local policy for a disposable Windows folder, using PowerShell 7.4 or later:
+The module separates inspection from execution. Here is a local policy for a disposable Windows folder, using PowerShell 7.6 LTS. The module's minimum version is 7.4, but both 7.4 and 7.5 are now [out of support]({% post_url 2026-11-11-powershell-74-end-of-support-scheduled-tasks %}).
 
 ```powershell
 Import-Module ./src/RetentionEngine/RetentionEngine.psd1 -Force
@@ -82,13 +82,13 @@ Actual cleanup requires `Invoke-RetentionCleanup -Execute`; without that switch,
 
 Execution scans again rather than trusting yesterday's report. An incomplete scan blocks deletion for that rule. Each candidate is rechecked before and after confirmation, including its scope, protection markers, timestamp and length. A prompt can sit open while someone gets coffee. The filesystem rarely agrees to wait with them.
 
-These checks reduce ordinary surprises; they do not lock the filesystem or make deletion reversible. The test suite uses disposable files and fixed timestamps to check selection boundaries, protection and failure paths. Real Windows permissions, locks and SQL access still need acceptance testing in the intended environment.
+These checks reduce ordinary surprises; they do not lock the filesystem or make deletion reversible. The test suite uses disposable files and fixed timestamps to check selection boundaries, protection and failure paths. The current release candidate still needs live SQL and scheduled-task validation in the intended environment.
 
 {% assign cleanup_part_two = site.posts | where: "slug", "remove-oldfiles-when-a-report-becomes-a-delete" | first %}
 
-That gives us a useful foundation: explain the selection, inspect the result, and require an explicit decision to remove anything. In {% if cleanup_part_two %}[the second part]({{ cleanup_part_two.url | relative_url }}){% else %}the second part (scheduled for November 14){% endif %}, the rules move into SQL Server—with a little less architecture than I briefly thought we needed.
+That gives us a useful foundation: explain the selection, inspect the result, and require an explicit decision to remove anything. In {% if cleanup_part_two %}[the second part]({{ cleanup_part_two.url | relative_url }}){% else %}the second part (scheduled for November 14){% endif %}, the rules move into SQL Server, with separate run history and commands to manage them without editing the script.
 
 ### Further Reading
 
 - [Original cleanup article]({% post_url 2018-12-27-PowerShell-Delete-Files-Older-Than-Days %})
-- [Implementation and operations guide](https://github.com/SingularVector/Remove-Old-Files/blob/main/docs/implementation-guide.md)
+- [Implementation and operations guide](https://github.com/SingularVector/Remove-Old-Files/blob/feature/report-only-engine/docs/implementation-guide.md)

@@ -15,9 +15,9 @@
 
 - title: Remove-Old-Files
   kind: Windows cleanup · release candidate
-  description: Read retention rules from SQL Server, inspect candidates and require an explicit execution step for cleanup. Lab acceptance remains a release gate.
+  description: Manage SQL Server retention rules, preview cleanup with HTML reports and retain job and rule execution history. Lab acceptance remains a release gate.
   post: 2026-11-14-remove-oldfiles-when-a-report-becomes-a-delete
-  source_url: https://github.com/SingularVector/Remove-Old-Files
+  source_url: https://github.com/SingularVector/Remove-Old-Files/tree/feature/report-only-engine
   source_label: Source and implementation guide
 
 - title: Large log files

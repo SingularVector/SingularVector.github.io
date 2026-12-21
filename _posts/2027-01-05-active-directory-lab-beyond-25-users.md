@@ -41,6 +41,8 @@ $expected = .\scripts\New-ADLabDataset.ps1 @lab
 
 Rerun with the same settings to reuse the dataset. If you want to change the counts or turn on the extended scenarios after a run, start from a fresh lab or restore a pre-seed snapshot. The script stores the configuration on the lab OU and checks it before reusing the objects.
 
+You can also create a separate dataset by adding `Prefix = 'DemoLab'` to the splat before running the script. This gives it a different root OU, account names and group names. The examples below use the default prefix, `SVLab`.
+
 ## Which Clara did the script find?
 
 This was my favourite result from testing on the domain controller in Proxmox. In AD Users and Computers, I saw `Reed, Clara` and `Reed, Clara (svlab-ops-01)`. Both accounts had the display name `Reed, Clara`.

@@ -50,7 +50,7 @@ $expected = .\scripts\New-ADLabDataset.ps1 @lab
 
 The script checks the target domain before writing. On a fresh run, it creates 24 employees across the three departments and one Operations contractor. It generates display names for all 25 users and picks titles for the 18 staff from department-specific lists. Each head, lead and contractor has a fixed title. The new accounts start disabled. Stable logon names such as `svlab-eng-01` let you query the same role in the fixture even when a different seed gives it a different display name.
 
-Run it again with the same seed and PowerShell runtime to reuse the marked objects. It restores the expected manager for each user with an assigned manager and adds missing group memberships. It leaves the heads’ manager fields, existing account attributes and extra group memberships alone. The lab OU carries a marker with the seed, so use a fresh lab or restore a snapshot taken before seeding to try a different seed. The script stops on a conflicting object or directory error. Any successful changes before the failure remain in AD.
+Run it again with the same seed and PowerShell runtime to reuse the marked objects. It restores the expected manager for each user with an assigned manager and adds missing group memberships. It leaves the heads’ manager fields, existing account attributes and extra group memberships alone. The lab OU carries a marker with the dataset settings, so use a fresh lab or restore a snapshot taken before seeding to try a different seed. The current script also rejects older datasets with a v2 marker; it does not migrate them automatically. The script stops on a conflicting object or directory error. Any successful changes before the failure remain in AD.
 
 ## Check the Relationships
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
-  <title id="title">A named cleanup job, one rules table</title>
-  <desc id="desc">A Windows scheduled task passes its job name to RetentionEngine. The module reads SQL Server rules and processes Windows folders sequentially, deleting only with Execute. Real attempts write UTC completion time, exception flag and actual machine name back to SQL Server. The engineer owns scheduling and machine assignment.</desc>
+  <title id="title">A named cleanup job, with run history</title>
+  <desc id="desc">A Windows scheduled task passes its job name to RetentionEngine. The module reads SQL Server rules and processes Windows folders sequentially, deleting only with Execute. Real attempts record job and rule history, including UTC timestamps, host, counts and exceptions. The engineer owns scheduling and machine assignment.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#475569"/></marker>
   </defs>
@@ -13,7 +13,7 @@
     .line { fill: none; stroke: #475569; stroke-width: 2.5; marker-end: url(#arrow); }
   </style>
   <rect width="1200" height="520" rx="20" fill="#f8fafc"/>
-  <text x="40" y="52" class="title">A named cleanup job, one rules table</text>
+  <text x="40" y="52" class="title">A named cleanup job, with run history</text>
   <text x="40" y="87" class="body">The engineer chooses the machine and schedule. The module processes the rules.</text>
   <rect x="40" y="140" width="295" height="130" rx="12" fill="#fff" stroke="#cbd5e1"/>
   <text x="60" y="179" class="heading">Windows scheduled task</text>
@@ -32,15 +32,16 @@
   <text x="900" y="179" class="heading">Windows folders</text>
   <text x="900" y="218" class="body">Scope and ignore markers</text>
   <text x="900" y="248" class="body">Deletion needs Execute</text>
-  <rect x="440" y="355" width="320" height="125" rx="12" fill="#fff" stroke="#cbd5e1"/>
+  <rect x="440" y="355" width="320" height="140" rx="12" fill="#fff" stroke="#cbd5e1"/>
   <text x="460" y="393" class="heading">SQL Server</text>
-  <text x="460" y="428" class="body">dbo.CleanupRules</text>
-  <text x="460" y="459" class="body">Rules + last-result fields</text>
+  <text x="460" y="425" class="body">CleanupRules</text>
+  <text x="460" y="455" class="body">CleanupJobRuns</text>
+  <text x="460" y="482" class="body">CleanupRuleRuns</text>
   <path d="M 535 355 V 275" class="line"/>
   <text x="405" y="321" class="label">read rules</text>
   <path d="M 665 270 V 350" class="line"/>
   <text x="683" y="306" class="label">real attempts only:</text>
-  <text x="683" y="331" class="label">UTC time, exceptions, host</text>
+  <text x="683" y="331" class="label">job and rule history</text>
   <text x="40" y="403" class="body">Plans and WhatIf:</text>
-  <text x="40" y="435" class="body">no deletion or SQL status writes.</text>
+  <text x="40" y="435" class="body">no deletion or history writes.</text>
 </svg>
