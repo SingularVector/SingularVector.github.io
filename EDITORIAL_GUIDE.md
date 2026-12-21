@@ -24,6 +24,7 @@ A post should leave the reader able to explain a behaviour, solve a problem, mak
 - Shorten by removing repeated setup, redundant examples, unused options and material already explained elsewhere. Preserve the important concept and the reason behind the choice.
 - Prefer connected paragraphs. Use headings, tables and lists when they help readers navigate or compare; avoid turning every paragraph into a slogan or every article into the same checklist.
 - Avoid marketing vocabulary, generic praise, exaggerated claims, clickbait and formulaic wrap-ups. A clear ending can state what the reader can now do, what remains uncertain, or why the design is sufficient.
+- Prioritise conversation, reader engagement and genuinely useful discovery over professional promotion. A single natural, topic-specific question or invitation to share an experience is usually enough. Occasionally offer help with infrastructure automation and link to the About/contact page, without a recurring hire-me message. Leave an article's original ending alone when an added invitation would feel forced.
 
 ### Primary voice references: the author's earlier writing
 

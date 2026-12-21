@@ -53,3 +53,5 @@ I’d keep a dated copy with the handover notes. It gives the next engineer a po
 ## Where I’d take it next
 
 I’d start with a replication check. The inventory gives me the list of controllers to look at. The next useful question is when each controller last replicated successfully with its partners and whether there are any current failures. That would make the report useful for a second question during a handover: where should I look first if something is wrong?
+
+What else would you want to see in the report?

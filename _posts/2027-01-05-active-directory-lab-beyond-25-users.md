@@ -106,3 +106,5 @@ Get-ADGroupMember -Server $lab.Server -Identity 'SVLab-FileReaders' |
 The first command stays under London. The second starts with a group in Zurich and returns the Engineering group from London's Groups OU, alongside the Engineering lead in Zurich. If a report needs to follow a relationship across city boundaries, this gives it a fixture to try.
 
 I tried this layout in my lab with 250 human accounts, including 30 contractors, and another 20 service accounts. In a separate run with the simple layout, I seeded 516 accounts and got the same directory counts after a rerun. For most report changes I'd start with the smaller example above, pick the case I care about and see what the report does with it. The [repository README](https://github.com/SingularVector/AD-Lab-Automation#readme) has the full parameter list and setup.
+
+What other AD scenarios should I add to the lab? Let me know in the comments.

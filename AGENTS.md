@@ -22,6 +22,7 @@ These instructions apply throughout this repository. Before writing, revising or
 - Never invent personal experience, incidents, employers, tests, results or project maturity. Use a clearly hypothetical example when actual experience is not supplied.
 - Use the original older author-written samples identified in `EDITORIAL_GUIDE.md` as the primary voice references; later revised articles are secondary presentation examples. Read related published posts before drafting, link to existing explanations and preserve useful proofreading additions when shortening.
 - New project posts need a distinct lesson or meaningful milestone. If lab testing only confirms the design, update existing material instead of inventing another instalment.
+- Prioritise reader engagement over professional promotion. Where natural, close with one short, topic-specific invitation to comment, share an experience or suggest an idea. Occasionally offer help with infrastructure automation and link to the About/contact page via `relative_url`, without a repeated hire-me pitch. Vary the wording and omit the invitation entirely when it adds nothing.
 
 ## Publication and links
 
@@ -43,6 +44,11 @@ These instructions apply throughout this repository. Before writing, revising or
 - Readability is a primary requirement. Comment code generously to explain its purpose, logical steps, assumptions and decisions, including in article examples and companion scripts. Keep comments useful and accurate as the code changes; favour clarity over clever shortcuts or compressed code.
 - Keep examples short in the article. Put long runnable companions under `assets/code/` or link to the maintained source repository.
 - Use informative SVG diagrams when they clarify a concept. Match the restrained site palette, provide useful alt text and inspect the rendered result. Do not add decorative images just to fill space.
+
+## Changelog conventions for software projects
+
+- Format changelog entries as Markdown bullets starting with a bold action: **New**, **Update**, **Fix** or **Remove**. Follow it with the relevant command or component in italics, then a short description of the change: `- **New** *Get-Example* — Added a cmdlet to retrieve example records.`
+- Use actual public cmdlet names, one entry per distinct change when practical. For changes outside a cmdlet, use the relevant component or file in italics instead. Keep breaking changes and release/version history explicit; avoid inventing behaviour or rewriting historical facts.
 
 ## Maintenance and verification
 

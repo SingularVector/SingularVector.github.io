@@ -55,3 +55,5 @@ The script shows one row per file, with all the visible PIDs that hold it open. 
 The script looks at open file descriptors under Linux’s `/proc`. If permissions block part of the scan, it reports that. A file held only by a memory mapping can escape this check. [Linux manual · Process file descriptors](https://man7.org/linux/man-pages/man5/proc_pid_fd.5.html)
 
 Once you know which process owns the descriptor, check how the service normally reopens its logs. In the lab I could stop both processes because their only job was to hold the file open. On a real server I’d check the service’s log rotation procedure first.
+
+Have you run into this yourself? I'd be curious to know which process was holding the file open.

@@ -139,3 +139,7 @@ If, on the other hand, you are responsible for recurring cleanup jobs, different
 The complete project is MIT-licensed. The source, SQL installer, example data generator, acceptance tests and deployment documentation are available in the repository. Start with a disposable lab, review the HTML report and then decide whether to enable deletion.
 
 [**Download Remove-Old-Files 2.0.0**](https://github.com/SingularVector/Remove-Old-Files/releases/tag/v2.0.0) · [Implementation and operations guide](https://github.com/SingularVector/Remove-Old-Files/blob/v2.0.0/docs/implementation-guide.md)
+
+If you give Remove-Old-Files a try, let me know how it goes. Suggestions are always welcome!
+
+Need help with your own automation? Feel free to [get in touch]({{ '/about/' | relative_url }}).
