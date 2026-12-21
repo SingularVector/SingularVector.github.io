@@ -44,7 +44,7 @@ If you’re unsure which filesystem to check, start with [Before Moving Files, C
 
 ## Count the file once
 
-I wrote [open-deleted-files.py](https://github.com/SingularVector/singularvector.github.io/blob/master/assets/code/open-deleted-files/open-deleted-files.py) for when the list is long enough that I don’t want to match up device and inode numbers by eye. Run it with a path on the filesystem you want to check:
+I wrote [open-deleted-files.py](https://github.com/SingularVector/open-deleted-files) for when the list is long enough that I don’t want to match up device and inode numbers by eye. Run it with a path on the filesystem you want to check:
 
 ```bash
 sudo python3 open-deleted-files.py /var/log
