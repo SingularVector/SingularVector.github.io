@@ -1,80 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="740" viewBox="0 0 800 740" role="img" aria-labelledby="title desc">
-  <title id="title">Why a Linux filesystem remains busy</title>
-  <desc id="desc">The mounted tmpfs at /tmp/sv-mount-lab is referenced by Bash's current working directory. Tail inherits that directory and also has demo.log open for reading. The normal unmount fails until the references are released.</desc>
-  <defs>
-    <marker id="reference-arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M2 2 L10 6 L2 10" fill="none" stroke="#8bdace" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <linearGradient id="folder-face" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#35434d"/>
-      <stop offset="1" stop-color="#202832"/>
-    </linearGradient>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="730" viewBox="0 0 800 730" role="img" aria-labelledby="title desc">
+  <title id="title">Three live references keep the mounted filesystem busy</title>
+  <desc id="desc">The mounted tmpfs at /tmp/sv-mount-lab is referenced by Bash's current working directory. Tail inherits that directory and also has demo.log open for reading. Three arrows point from the processes to the directory and file inside the mount. Stopping tail releases its two references, but Bash still holds the directory until it moves out.</desc>
   <style>
-    text { font-family: Inter, Arial, Helvetica, sans-serif; fill: #e9edf1; }
-    .mono { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; }
-    .muted { fill: #b0bbc6; }
-    .mint { fill: #8bdace; }
-    .warning { fill: #f0bf78; }
     .panel { fill: #202832; stroke: #35434d; stroke-width: 2; }
-    .reference { fill: none; stroke: #8bdace; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#reference-arrow); }
+    .reference { fill: none; stroke: #8bdace; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
     .icon { fill: none; stroke: #8bdace; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   </style>
 
-  <!-- Terminal: the actual lab command and diagnostic state. -->
-  <rect x="1" y="1" width="798" height="738" rx="14" fill="#171c23" stroke="#35434d" stroke-width="2"/>
-  <rect x="24" y="24" width="752" height="134" rx="10" fill="#12171d" stroke="#35434d" stroke-width="2"/>
+  <rect x="1" y="1" width="798" height="728" rx="14" fill="#171c23" stroke="#35434d" stroke-width="2"/>
+
+  <!-- Terminal 1: the expected command and error, not captured output. -->
+  <rect x="24" y="24" width="752" height="136" rx="10" fill="#12171d" stroke="#35434d" stroke-width="2"/>
   <path d="M24 64 H776" stroke="#35434d" stroke-width="2"/>
   <path d="M44 38 L53 44 L44 50 M59 50 H70" class="icon"/>
-  <text x="88" y="50" class="mono muted" font-size="28">Terminal 1</text>
-  <text x="44" y="103" class="mono mint" font-size="28">$</text>
-  <text x="72" y="103" class="mono" font-size="28">sudo umount /tmp/sv-mount-lab</text>
-  <circle cx="56" cy="132" r="11" fill="none" stroke="#f0bf78" stroke-width="2.5"/>
-  <path d="M56 126 V133 M56 137 V138" stroke="#f0bf78" stroke-width="2.5" stroke-linecap="round"/>
-  <text x="82" y="141" class="mono warning" font-size="28" font-weight="700">target is busy</text>
+  <text x="88" y="51" font-size="29" font-family="JetBrains Mono, Menlo, Consolas, monospace" fill="#b0bbc6">Terminal 1</text>
+  <text x="44" y="105" font-size="30" font-family="JetBrains Mono, Menlo, Consolas, monospace" fill="#8bdace">$</text>
+  <text x="76" y="105" font-size="29" font-family="JetBrains Mono, Menlo, Consolas, monospace" fill="#e9edf1">sudo umount /tmp/sv-mount-lab</text>
+  <circle cx="56" cy="134" r="11" fill="none" stroke="#f0bf78" stroke-width="2.5"/>
+  <path d="M56 128 V135 M56 139 V140" stroke="#f0bf78" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="82" y="143" font-size="29" font-weight="700" font-family="JetBrains Mono, Menlo, Consolas, monospace" fill="#f0bf78">target is busy</text>
 
-  <!-- Terminal 2 processes. The access chips distinguish cwd and open file. -->
-  <text x="24" y="200" class="mono muted" font-size="28">Terminal 2</text>
-  <rect x="24" y="216" width="350" height="166" rx="10" class="panel"/>
-  <rect x="44" y="236" width="54" height="54" rx="8" fill="#12171d" stroke="#677784" stroke-width="2"/>
-  <path d="M56 250 L67 263 L56 276 M73 276 H87" class="icon"/>
-  <text x="112" y="274" class="mono" font-size="35" font-weight="700">bash</text>
-  <path d="M44 307 H354" stroke="#35434d" stroke-width="2"/>
-  <text x="44" y="346" class="mono mint" font-size="28" font-weight="700">cwd</text>
-  <text x="115" y="346" class="muted" font-size="27">Working directory</text>
+  <!-- Terminal 2: one reference from Bash and two from tail. -->
+  <text x="24" y="201" font-size="30" font-family="JetBrains Mono, Menlo, Consolas, monospace" fill="#b0bbc6">Terminal 2</text>
+  <rect x="24" y="218" width="352" height="154" rx="10" class="panel"/>
+  <rect x="400" y="218" width="376" height="154" rx="10" class="panel"/>
 
-  <rect x="398" y="216" width="378" height="166" rx="10" class="panel"/>
-  <rect x="418" y="236" width="54" height="54" rx="8" fill="#12171d" stroke="#677784" stroke-width="2"/>
-  <path d="M432 249 H449 L459 259 V278 H432 Z M449 249 V259 H459 M438 266 H452 M438 272 H448" class="icon"/>
-  <text x="486" y="274" class="mono" font-size="35" font-weight="700">tail -f</text>
-  <path d="M418 307 H756" stroke="#35434d" stroke-width="2"/>
-  <text x="418" y="346" class="mono mint" font-size="28" font-weight="700">cwd + fd</text>
-  <text x="573" y="346" class="muted" font-size="27">Directory + file</text>
+  <rect x="44" y="240" width="52" height="52" rx="7" fill="#12171d" stroke="#677784" stroke-width="2"/>
+  <path d="M56 252 L67 265 L56 278 M73 278 H86" class="icon"/>
+  <text x="112" y="276" font-size="36" font-weight="700" font-family="JetBrains Mono, Menlo, Consolas, monospace" fill="#e9edf1">bash</text>
+  <rect x="44" y="311" width="156" height="43" rx="7" fill="#12171d" stroke="#677784" stroke-width="2"/>
+  <text x="122" y="341" text-anchor="middle" font-size="30" font-family="JetBrains Mono, Menlo, Consolas, monospace" fill="#8bdace">cwd</text>
 
-  <!-- Mint indicates a live reference from each process into the mounted filesystem. -->
-  <path d="M199 382 V421 Q199 435 213 435 H306 Q320 435 320 449 V478" class="reference"/>
-  <path d="M587 382 V421 Q587 435 573 435 H494 Q480 435 480 449 V478" class="reference"/>
-  <circle cx="199" cy="382" r="5" fill="#8bdace"/>
-  <circle cx="587" cy="382" r="5" fill="#8bdace"/>
+  <rect x="420" y="240" width="52" height="52" rx="7" fill="#12171d" stroke="#677784" stroke-width="2"/>
+  <path d="M433 250 H449 L459 260 V280 H433 Z M449 250 V260 H459 M439 267 H452 M439 274 H449" class="icon"/>
+  <text x="488" y="276" font-size="36" font-weight="700" font-family="JetBrains Mono, Menlo, Consolas, monospace" fill="#e9edf1">tail -f</text>
+  <rect x="420" y="311" width="156" height="43" rx="7" fill="#12171d" stroke="#677784" stroke-width="2"/>
+  <text x="498" y="341" text-anchor="middle" font-size="30" font-family="JetBrains Mono, Menlo, Consolas, monospace" fill="#8bdace">cwd</text>
+  <rect x="592" y="311" width="164" height="43" rx="7" fill="#12171d" stroke="#677784" stroke-width="2"/>
+  <text x="674" y="341" text-anchor="middle" font-size="30" font-family="JetBrains Mono, Menlo, Consolas, monospace" fill="#8bdace">open fd</text>
 
-  <!-- A folder/filesystem symbol is used instead of a physical disk: tmpfs lives in memory. -->
-  <rect x="24" y="480" width="752" height="236" rx="10" class="panel"/>
-  <text x="44" y="518" class="mono muted" font-size="28">Mounted filesystem</text>
+  <!-- Filesystem enclosure and exact targets. The folder is not a physical disk. -->
+  <rect x="24" y="441" width="752" height="265" rx="10" class="panel"/>
+  <text x="44" y="484" font-size="34" font-weight="700" font-family="JetBrains Mono, Menlo, Consolas, monospace" fill="#e9edf1">tmpfs</text>
+  <text x="44" y="520" font-size="29" font-family="JetBrains Mono, Menlo, Consolas, monospace" fill="#b0bbc6">/tmp/sv-mount-lab</text>
+  <rect x="576" y="458" width="178" height="42" rx="7" fill="#12171d" stroke="#f0bf78" stroke-width="2"/>
+  <text x="665" y="487" text-anchor="middle" font-size="29" font-weight="700" font-family="Inter, Arial, Helvetica, sans-serif" fill="#f0bf78">In use</text>
 
-  <g transform="translate(49 542)">
-    <!-- Subtle dimensional planes represent a filesystem container, not hardware. -->
-    <path d="M0 24 L28 0 H101 L120 23 H158 L179 39 V110 L158 128 H0 Z" fill="#12171d" stroke="#677784" stroke-width="2"/>
-    <path d="M0 24 H101 L120 44 H158 L179 39 L158 23 H120 L101 0 H28 Z" fill="#35434d" stroke="#677784" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M158 44 L179 39 V110 L158 128 Z" fill="#202832" stroke="#677784" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M0 24 H101 L120 44 H158 V128 H0 Z" fill="url(#folder-face)" stroke="#8bdace" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M24 68 H47 L57 78 H88 V105 H24Z" class="icon"/>
-    <path d="M112 70 H134 L145 81 V107 H112 Z M134 70 V81 H145 M119 89 H137 M119 98 H132" fill="none" stroke="#b0bbc6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-  </g>
+  <rect x="44" y="550" width="332" height="130" rx="9" fill="#12171d" stroke="#677784" stroke-width="2"/>
+  <rect x="400" y="550" width="356" height="130" rx="9" fill="#12171d" stroke="#677784" stroke-width="2"/>
+  <path d="M64 600 L78 584 H124 L136 597 H157 V648 H64 Z" fill="#35434d" stroke="#8bdace" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M64 600 H157" stroke="#8bdace" stroke-width="3"/>
+  <text x="174" y="622" font-size="31" font-weight="700" font-family="Inter, Arial, Helvetica, sans-serif" fill="#e9edf1">Mount root</text>
+  <text x="174" y="652" font-size="28" font-family="Inter, Arial, Helvetica, sans-serif" fill="#b0bbc6">directory</text>
 
-  <text x="252" y="575" class="mono" font-size="38" font-weight="700">tmpfs</text>
-  <text x="252" y="615" class="mono muted" font-size="31">/tmp/sv-mount-lab</text>
-  <path d="M252 635 H744" stroke="#35434d" stroke-width="2"/>
-  <text x="252" y="677" class="mono" font-size="30">demo.log</text>
-  <rect x="548" y="650" width="196" height="42" rx="8" fill="#12171d" stroke="#f0bf78" stroke-width="2"/>
-  <text x="646" y="679" text-anchor="middle" class="warning" font-size="27" font-weight="700">In use</text>
+  <path d="M420 583 H455 L477 605 V648 H420 Z M455 583 V605 H477 M431 617 H463 M431 631 H459" class="icon"/>
+  <text x="494" y="622" font-size="32" font-weight="700" font-family="JetBrains Mono, Menlo, Consolas, monospace" fill="#e9edf1">demo.log</text>
+  <text x="494" y="652" font-size="28" font-family="Inter, Arial, Helvetica, sans-serif" fill="#b0bbc6">open for reading</text>
+
+  <!-- Separate connectors from each reference to the correct object. -->
+  <path d="M122 354 V403 Q122 415 110 415 H34 V535 Q34 546 46 546 H100 V548" class="reference"/>
+  <path d="M498 354 V395 Q498 408 485 408 H394 V536 Q394 546 382 546 H300 V548" class="reference"/>
+  <path d="M674 354 V403 Q674 415 686 415 H766 V536 Q766 546 754 546 H664 V548" class="reference"/>
+  <path d="M94 541 L100 549 L106 541 M294 541 L300 549 L306 541 M658 541 L664 549 L670 541" fill="none" stroke="#8bdace" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
