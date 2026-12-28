@@ -1,0 +1,120 @@
+// Shared primary navigation. Preserve the theme's priority-plus menu and routes.
+.masthead {
+  background: $site-background;
+  border-bottom: 1px solid $site-line;
+}
+
+.masthead__inner-wrap {
+  box-sizing: border-box;
+  max-width: 1180px;
+  padding: 10px 30px;
+}
+
+.masthead .greedy-nav {
+  min-height: 48px;
+  font-family: $site-font-sans;
+
+  .site-title {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: $site-space-3;
+    margin: 0 16px 0 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+    line-height: 1.25;
+  }
+
+  .site-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid $site-line;
+    border-radius: $site-radius;
+    background: $site-terminal;
+    color: $site-accent;
+    font: 600 18px/1 $site-font-mono;
+    letter-spacing: -1px;
+  }
+
+  .visible-links a {
+    margin: 0 10px;
+    padding: 12px 0;
+    color: $site-muted;
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.4;
+
+    &::before {
+      height: 2px;
+    }
+
+    &:hover, &[aria-current="page"] {
+      color: $site-accent;
+    }
+
+    &[aria-current="page"]::before {
+      transform: scaleX(1);
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  .hidden-links {
+    margin-top: 8px;
+    padding: 4px;
+    background: $site-surface;
+
+    &::after {
+      border-color: $site-surface transparent;
+    }
+
+    a {
+      padding: 12px 16px;
+      color: $site-ink;
+      font-size: 14px;
+
+      &:hover, &:focus-visible, &[aria-current="page"] {
+        color: $site-accent;
+        background: $site-terminal;
+      }
+    }
+  }
+
+  .greedy-nav__toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 760px) {
+  .masthead__inner-wrap {
+    padding: 8px 22px;
+  }
+
+  .masthead .greedy-nav .site-title {
+    margin-right: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .masthead__inner-wrap {
+    padding-inline: 16px;
+  }
+}
+
+.no-js .masthead .greedy-nav {
+  flex-wrap: wrap;
+
+  @media (max-width: 760px) {
+    .visible-links {
+      flex-basis: 100%;
+      justify-content: flex-start;
+    }
+  }
+}

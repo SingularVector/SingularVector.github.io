@@ -20,7 +20,7 @@ Read [AGENTS.md](AGENTS.md) for repository instructions and [EDITORIAL_GUIDE.md]
 
 ## Visual design system
 
-`_sass/_design-system.scss` is the source of truth for the site palette, font stacks, reading sizes, spacing scale and corner radius. It is imported before the Minimal Mistakes skin and theme, so their default variables inherit the same design without editing upstream partials. Homepage, discovery, article-reading and reading-path styles use those shared tokens.
+`_sass/_design-system.scss` is the source of truth for the site palette, font stacks, reading sizes, spacing scale and corner radius. It is imported before the Minimal Mistakes skin and theme, so their default variables inherit the same design without editing upstream partials. Masthead, homepage, discovery, article-reading and reading-path styles use those shared tokens.
 
 Inter 4.1 and JetBrains Mono 2.304 are self-hosted WOFF2 assets under `assets/fonts/`, with original licenses and upstream release references. `_sass/_site-fonts.scss` declares the faces with `font-display: swap`; the browser uses system fallbacks until they load. Code blocks disable ligatures so operators remain visually literal.
 
@@ -35,6 +35,8 @@ Keep the default root size responsive to the reader's browser settings, body tex
 - Sharing previews use the article's own header image when present, then the branded `assets/images/site/social-card.png`. Edit the matching SVG master and regenerate the PNG when changing the artwork. Override an article with `header.og_image` and `header.og_image_alt`.
 
 ## Choosing homepage articles
+
+The first page leads with the newest available article, followed by the other posts on that page. It uses the existing Jekyll paginator, excludes unpublished, hidden and future-dated posts, and takes its topic links from `_data/topics.yml`. No featured image is required; the lead article changes automatically on rebuild. Paginated pages retain the standard recent-post list, without repeating the homepage introduction or workbench.
 
 “From the workbench” rotates three guides each day (UTC), mixing the posts' first categories where possible. The selection stays the same on refresh. It runs in the browser without tracking or a scheduled rebuild; visitors without JavaScript still get three working cards.
 

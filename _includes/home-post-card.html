@@ -1,0 +1,15 @@
+{% assign card_post = include.post %}
+{% assign card_summary = card_post.description | default: card_post.excerpt | strip_html | normalize_whitespace %}
+<article class="home-post{% if include.lead %} home-post--lead{% endif %}">
+  <div class="home-post-meta">
+    <span class="home-label">{{ card_post.categories | first | default: 'Engineering' | replace: '_', ' ' | escape }}</span>
+    <time datetime="{{ card_post.date | date_to_xmlschema }}">{{ card_post.date | date: "%d %b %Y" }}</time>
+  </div>
+  <h3><a href="{{ card_post.url | relative_url }}">{{ card_post.title | escape }}</a></h3>
+  {% if card_summary != empty %}
+    <p class="home-post-summary">{{ card_summary | truncate: 180 | escape_once }}</p>
+  {% endif %}
+  {% if include.lead %}
+    <a class="home-lead-link" href="{{ card_post.url | relative_url }}" aria-label="Read {{ card_post.title | escape }}">Read article <span aria-hidden="true">↗</span></a>
+  {% endif %}
+</article>

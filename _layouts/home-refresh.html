@@ -2,94 +2,82 @@
 layout: default
 ---
 
-{%- assign locale = page.locale | default: layout.locale | default: site.locale
-%}
+{% assign locale = page.locale | default: layout.locale | default: site.locale %}
+{% assign first_page = false %}
+{% if paginator == nil or paginator.page == 1 %}
+  {% assign first_page = true %}
+{% endif %}
+{% if paginator %}
+  {% assign home_posts = paginator.posts %}
+{% else %}
+  {% assign home_posts = site.posts %}
+{% endif %}
+{% assign home_posts = home_posts | where_exp: 'post', 'post.published != false' | where_exp: 'post', 'post.hidden != true' | where_exp: 'post', 'post.date <= site.time' %}
+
 <main id="main" class="home-refresh" aria-label="Blog homepage">
-  {% if paginator == nil or paginator.page == 1 %}
-  <section class="home-hero" aria-labelledby="home-heading">
-    <p class="home-eyebrow">NOTES FROM THE TERMINAL</p>
-    <h1 id="home-heading">
-      Practical automation.<br /><span>Beyond the script.</span>
-    </h1>
-    <p class="home-intro">
-      I’m Daniele, a systems and infrastructure engineer with 25+ years of
-      experience across Windows, Linux and identity. I write practical guides on
-      PowerShell tooling, Linux operations and infrastructure automation.
-    </p>
-    <div class="home-actions">
-      <a class="home-button" href="#latest"
-        >Read the articles <span aria-hidden="true">↗</span></a
-      ><a class="home-text-link" href="{{ '/code-and-tools/' | relative_url }}"
-        >Explore my code <span aria-hidden="true">↗</span></a
-      >
-    </div>
-    <div class="home-byline">
-      <span class="home-prompt" aria-hidden="true">&gt;_</span
-      ><span
-        >Built, tested, occasionally broken. Written down so you don’t have to
-        start from scratch.</span
-      >
-    </div>
-  </section>
-  {% include home-featured.html %}
-  <section class="home-section home-topics" aria-labelledby="topics-heading">
-    <div class="home-section-heading">
-      <div>
-        <p class="home-eyebrow">FOLLOW A THREAD</p>
-        <h2 id="topics-heading">What are you working on?</h2>
-      </div>
-    </div>
-    <div class="home-topic-links">
-      {% for topic in site.data.topics %}<a
-        href="{{ topic.id | prepend: '/topics/' | append: '/' | relative_url }}"
-        ><span>{{ topic.title | escape }}</span
-        ><small>{{ topic.description | escape }}</small
-        ><b aria-hidden="true">↗</b></a
-      >{% endfor %}
-    </div>
-  </section>
+  {% if first_page %}
+    <section class="home-hero" aria-labelledby="home-heading">
+      <h1 id="home-heading">
+        Practical automation.<br /><span>Beyond the script.</span>
+      </h1>
+      <p class="home-intro">
+        I’m Daniele, a systems and infrastructure engineer with 25+ years of experience.
+        I write about Linux, cloud infrastructure, Python, PowerShell and the tools
+        we build to make our work easier.
+      </p>
+    </section>
+    <nav class="home-topics" aria-label="Browse by topic">
+      <ul class="home-topic-links">
+        {% assign topic_order = 'linux,infrastructure,python,powershell,identity,git' | split: ',' %}
+        {% for topic_id in topic_order %}
+          {% assign topic = site.data.topics | where: 'id', topic_id | first %}
+          {% if topic %}
+            <li><a href="{{ topic.id | prepend: '/topics/' | append: '/' | relative_url }}">{{ topic.title | escape }}</a></li>
+          {% endif %}
+        {% endfor %}
+        {% for topic in site.data.topics %}
+          {% unless topic_order contains topic.id %}
+            <li><a href="{{ topic.id | prepend: '/topics/' | append: '/' | relative_url }}">{{ topic.title | escape }}</a></li>
+          {% endunless %}
+        {% endfor %}
+      </ul>
+    </nav>
   {% else %}
-  <section class="home-hero">
-    <h1>Articles — page {{ paginator.page }}</h1>
-  </section>
+    <section class="home-hero home-hero--archive">
+      <h1>Articles — page {{ paginator.page }}</h1>
+    </section>
   {% endif %}
-  <section
-    class="home-section home-latest"
-    id="latest"
-    aria-labelledby="latest-heading"
-  >
+
+  <section class="home-section home-latest" id="latest" aria-labelledby="latest-heading">
     <div class="home-section-heading">
-      <div>
-        <p class="home-eyebrow">THE JOURNAL</p>
-        <h2 id="latest-heading">Latest articles</h2>
+      <h2 id="latest-heading">Latest articles</h2>
+      <a class="home-text-link" href="{{ '/articles/' | relative_url }}">All articles <span aria-hidden="true">↗</span></a>
+    </div>
+    {% if home_posts.size == 0 %}
+      <p class="home-empty">No published articles on this page.</p>
+    {% elsif first_page %}
+      <div class="home-latest-grid{% if home_posts.size == 1 %} home-latest-grid--single{% endif %}">
+        {% assign lead_post = home_posts | first %}
+        {% include home-post-card.html post=lead_post lead=true %}
+        {% if home_posts.size > 1 %}
+          <div class="home-post-list">
+            {% for post in home_posts offset:1 %}
+              {% include home-post-card.html post=post %}
+            {% endfor %}
+          </div>
+        {% endif %}
       </div>
-      <a class="home-text-link" href="{{ '/articles/' | relative_url }}"
-        >All articles <span aria-hidden="true">↗</span></a
-      >
-    </div>
-    {% if paginator %}{% assign home_posts = paginator.posts %}{% else %}{%
-    assign home_posts = site.posts %}{% endif %}
-    <div class="home-post-list">
-      {% for post in home_posts %}
-      <article class="home-post">
-        <div class="home-post-date">
-          <time datetime="{{ post.date | date_to_xmlschema }}"
-            >{{ post.date | date: "%b %Y" }}</time
-          >
-        </div>
-        <div class="home-post-body">
-          <p class="home-label">{{ post.categories | first | escape }}</p>
-          <h3>
-            <a href="{{ post.url | relative_url }}"
-              >{{ post.title | escape }}</a
-            >
-          </h3>
-          <p>{{ post.excerpt | strip_html | truncate: 180 }}</p>
-        </div>
-        <span class="home-post-arrow" aria-hidden="true">↗</span>
-      </article>
-      {% endfor %}
-    </div>
+    {% else %}
+      <div class="home-post-list">
+        {% for post in home_posts %}
+          {% include home-post-card.html post=post %}
+        {% endfor %}
+      </div>
+    {% endif %}
     {% include paginator.html locale=locale %}
   </section>
+
+  {% if first_page %}
+    {% include home-featured.html %}
+  {% endif %}
 </main>
