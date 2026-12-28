@@ -12,6 +12,14 @@ The defining editorial rule is: **human text in my style, no repetition and no p
 
 A post should leave the reader able to explain a behaviour, solve a problem, make a better decision or try a useful experiment. A longer archive is not an objective by itself.
 
+### Editorial direction
+
+The blog reflects an infrastructure engineer's judgement, not loyalty to one language. Prioritise new Linux and systems administration material, Python tooling, cloud and DevOps (particularly AWS, Terraform, Ansible and containers), and transferable engineering ideas such as idempotency, reliability, observability and error handling.
+
+Choose the language or tool that best illustrates the problem. When the main lesson is independent of the language, favour a simple Linux/Bash or Python example where appropriate instead of defaulting to PowerShell. PowerShell remains a legitimate part of the author's expertise and the existing archive; keep writing about it when the subject genuinely benefits from it.
+
+Review the upcoming publication mix before scheduling more articles in the same discipline. Preserve useful published and scheduled work, favour distinct lessons over artificial quotas, and avoid creating parallel versions of a post merely to change its language.
+
 ## Voice and prose
 
 - Sound like an experienced colleague walking through something worth understanding. Use concrete situations and plain English.

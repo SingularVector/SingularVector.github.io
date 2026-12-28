@@ -82,6 +82,8 @@
       description: Keep script-owned files independent of the starting directory.
     - post: 2027-01-23-powershell-scheduled-task-network-share
       description: Check the logon identity and network permissions instead of relying on a mapped drive.
+    - post: 2027-02-11-powershell-scheduled-task-module-path
+      description: Make module discovery and dependencies independent of the interactive profile.
     - post: 2027-01-20-powershell-script-failed-exit-code-zero
       description: Return a useful process exit code when the job cannot complete.
     - post: 2026-10-24-PowerShell-New-LogEntry-Revised
