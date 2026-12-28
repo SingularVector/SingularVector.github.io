@@ -1,21 +1,23 @@
 ---
-title: "My PowerShell Script Works Manually. Why Can't It Find Its Files?"
-date: 2027-01-17
+title: "Why Can't My Scheduled PowerShell Script Find Its Files or Modules?"
+date: 2027-01-16
 categories:
   - PowerShell
 tags:
   - powershell
   - automation
   - paths
+  - modules
+  - Task Scheduler
   - troubleshooting
-description: "Understand why relative PowerShell paths break when a script runs from another directory, and use PSScriptRoot to locate files beside the script."
+description: "Troubleshoot missing configuration files and modules in scheduled PowerShell scripts, using PSScriptRoot, PSModulePath and explicit dependencies."
 ---
 
 Suppose you have a script that reads a configuration file called `settings.json`. You put the two files in the same directory, open PowerShell, run the script and everything works.
 
 You then schedule it, and suddenly PowerShell cannot find the configuration file. Nobody has moved it :)
 
-The directory a script is stored in and the directory it runs from are two different things. Let's have a look at what happens when they are not the same.
+The directory a script is stored in and the directory it runs from are two different things. And if the script imports a module, there is another set of directories to consider. Let's look at both.
 
 ## Run the same script from two directories
 
@@ -85,9 +87,69 @@ My [IT-ToolBox module](https://github.com/SingularVector/IT-ToolBox) also provid
 
 On Windows, Task Scheduler lets you choose the starting directory in the *Start in* field. If it is not specified, the documented default is the Windows system32 directory. I covered how to inspect a task's working directory and executable in [What Is Actually Running Your Scripts?]({% post_url 2026-11-11-powershell-74-end-of-support-scheduled-tasks %}).
 
-The little experiment here works without a scheduler. It is also an easy test to include before handing a script to someone else: run it from a different directory and see whether it still finds the files it owns.
+## What if the module is missing?
+
+If the missing file is a PowerShell module, the current location isn't the only thing to check. When importing a module by name, PowerShell looks in the directories listed in `$env:PSModulePath`. To display them one per line:
+
+```powershell
+$env:PSModulePath -split [System.IO.Path]::PathSeparator
+```
+
+The path separator is a semicolon on Windows and a colon on Linux and macOS. On Windows, PowerShell 7 modules installed for `CurrentUser` normally go under `$HOME\Documents\PowerShell\Modules`; modules installed for `AllUsers` normally go under `$env:ProgramFiles\PowerShell\Modules`. Windows PowerShell 5.1 uses `WindowsPowerShell\Modules` instead. Documents can be redirected, so inspect the actual search path.
+
+A different task account won't necessarily see the modules installed in our personal directory. Check what it can discover, using the same account and PowerShell executable as the task:
+
+```powershell
+Get-Module -Name IT-ToolBox -ListAvailable |
+    Select-Object Name, Version, Path
+```
+
+Substitute the module your script needs. Finding a module doesn't guarantee that it will import successfully, so check the version and test the import too.
+
+There is one other thing worth trying. Start a fresh PowerShell 7 session with `pwsh -NoProfile` and run the script. Your profile might have imported the module or extended the search path for you. A child process can still inherit environment variables, so this is not a substitute for testing under the scheduled account.
+
+## A module that travels with the script
+
+For a helper that belongs to a particular script, I like keeping them together. In our practice directory, add a small module beside the configuration file:
+
+```text
+scripts/
+├── report.ps1
+├── settings.json
+└── Modules/
+    └── SingularVectorModuleLab/
+        └── SingularVectorModuleLab.psm1
+```
+
+Create `SingularVectorModuleLab.psm1` with a simple function:
+
+```powershell
+function Get-LabReport
+{
+    'Report generated.'
+}
+```
+
+PowerShell won't normally search that subdirectory when we use `Import-Module SingularVectorModuleLab`. Instead, append these lines to the working version of `report.ps1`:
+
+```powershell
+# Resolve the private module just as we resolved the configuration.
+$modulePath = Join-Path $PSScriptRoot 'Modules/SingularVectorModuleLab/SingularVectorModuleLab.psm1'
+
+Import-Module $modulePath -ErrorAction Stop
+Get-LabReport
+```
+
+Try both invocations from the earlier exercise. The script should read its configuration and display `Report generated.` from either directory, without changing the machine's module search path.
+
+For modules shared by several automations, I would normally deploy the appropriate versions to a common, controlled module directory. In either case, deploy the versions the script needs rather than installing whatever is available each time it runs. Importing a module executes PowerShell code, so keep script and module directories readable by the task account but not writable by untrusted users.
+
+Before handing a script to someone else, run it from a different directory and without your profile. Then try it under the intended task account. I don't mind making my interactive shell more convenient; I just don't want my daily report to depend on how I've customised it :)
 
 ### References
 
 - [PowerShell automatic variables](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_automatic_variables)
 - [Task Scheduler action working directory](https://learn.microsoft.com/en-us/powershell/module/scheduledtasks/new-scheduledtaskaction#-workingdirectory)
+- [PowerShell module search path](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
+- [PowerShell profiles](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles)
+- [Import-Module](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/import-module)

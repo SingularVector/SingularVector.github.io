@@ -1,6 +1,6 @@
 ---
 title: "PowerShell SFTP: Upload and Download Files with PowerScp"
-date: 2027-01-27
+date: 2027-01-19
 excerpt: "Use PowerScp to connect to an SFTP server, upload a report, download files and keep control of what happens to the source files."
 categories:
   - PowerShell

@@ -1,6 +1,6 @@
 ---
 title: "Your PowerShell Script Failed. Why Is the Exit Code Still Zero?"
-date: 2027-01-20
+date: 2027-01-23
 categories:
   - PowerShell
 tags:

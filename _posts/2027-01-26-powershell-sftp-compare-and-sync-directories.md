@@ -1,6 +1,6 @@
 ---
 title: "PowerShell SFTP: Compare and Synchronise Directories with PowerScp"
-date: 2027-02-03
+date: 2027-01-26
 excerpt: "Use PowerScp to inspect the differences between a local directory and an SFTP server before uploading changes or removing obsolete remote files."
 categories:
   - PowerShell
@@ -15,7 +15,7 @@ tags:
 
 Let's say we have a local directory containing hundreds of files that we need to keep in sync with a remote SFTP server.
 
-We could use `Send-ScpItem`, which I introduced in my [previous article about PowerScp]({% post_url 2027-01-27-powershell-sftp-file-transfers-with-powerscp %}), to upload the entire directory every night. Most of those files, however, might not have changed since our last upload.
+We could use `Send-ScpItem`, which I introduced in my [previous article about PowerScp]({% post_url 2027-01-19-powershell-sftp-file-transfers-with-powerscp %}), to upload the entire directory every night. Most of those files, however, might not have changed since our last upload.
 
 Wouldn't it make more sense to compare the two directories and transfer only the files that actually need updating?
 

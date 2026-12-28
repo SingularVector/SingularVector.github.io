@@ -78,15 +78,13 @@
   steps:
     - post: 2026-11-11-powershell-74-end-of-support-scheduled-tasks
       description: Check which executable, runtime and account are running the task.
-    - post: 2027-01-17-powershell-script-working-directory
-      description: Keep script-owned files independent of the starting directory.
-    - post: 2027-01-23-powershell-scheduled-task-network-share
+    - post: 2027-01-16-powershell-script-working-directory
+      description: Resolve script-owned files and private modules, and diagnose module discovery.
+    - post: 2027-01-21-powershell-scheduled-task-network-share
       description: Check the logon identity and network permissions instead of relying on a mapped drive.
-    - post: 2027-02-11-powershell-scheduled-task-module-path
-      description: Make module discovery and dependencies independent of the interactive profile.
-    - post: 2027-01-20-powershell-script-failed-exit-code-zero
+    - post: 2027-01-23-powershell-script-failed-exit-code-zero
       description: Return a useful process exit code when the job cannot complete.
     - post: 2026-10-24-PowerShell-New-LogEntry-Revised
       description: Leave useful logs when nobody is there to watch the console.
-    - post: 2027-02-07-powershell-scheduled-task-overlapping-runs
+    - post: 2027-01-28-powershell-scheduled-task-overlapping-runs
       description: Decide what should happen when the next trigger arrives before the current job finishes.

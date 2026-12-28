@@ -1,6 +1,6 @@
 ---
 title: "My Scheduled PowerShell Script Cannot Access the Network Share"
-date: 2027-01-23
+date: 2027-01-21
 description: "Troubleshoot missing mapped drives and access denied errors by checking the Windows scheduled task's identity, logon type and permissions."
 categories:
   - PowerShell

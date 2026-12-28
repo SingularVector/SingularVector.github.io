@@ -1,6 +1,6 @@
 ---
 title: "What Happens When Your Scheduled PowerShell Job Is Still Running?"
-date: 2027-02-07
+date: 2027-01-28
 description: "Understand how Windows Task Scheduler handles overlapping runs and choose a policy that matches what your PowerShell automation does."
 categories:
   - PowerShell
@@ -61,6 +61,8 @@ The scheduler's instance policy applies to instances of the *same registered tas
 That is a distinction worth making. The [New-LogEntry function]({% post_url 2026-10-24-PowerShell-New-LogEntry-Revised %}) coordinates concurrent writes to a log file from processes using the same implementation. That protects a particular shared resource, but it does not prevent two complete automation jobs from trying to process the same input.
 
 Depending on what the jobs do, we might need separate output files, a shared lock or a way of claiming each piece of work only once. If several servers process the same work, a local Task Scheduler setting cannot coordinate those servers either.
+
+In [What Happens If My Automation Stops Halfway Through?]({% post_url 2027-01-14-automation-idempotency %}), I looked at what happens when we retry a failed operation. Making a retry safe does not necessarily make two simultaneous executions safe.
 
 For a simple scheduled cleanup or inventory job, I would normally start with *Do not start a new instance*, provided an occasional skipped execution is acceptable. If a job regularly takes longer than its schedule allows, it is time to review the interval or the design of the job.
 

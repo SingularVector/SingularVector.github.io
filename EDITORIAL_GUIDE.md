@@ -119,7 +119,7 @@ Use links where they help the reader continue: a previous explanation, the imple
 
 ## Drafts and publication
 
-Schedule new articles at a natural, varied pace, usually two to five days apart when enough worthwhile material is ready. Vary the interval and topic mix deliberately, keep closely related follow-ups in a sensible sequence, and skip Italian public holidays, Christmas Eve and New Year's Eve. Longer gaps are preferable to publishing filler.
+Keep a rolling publication calendar of roughly two to three weeks and aim for one to two worthwhile articles per week. Keep additional ready articles in drafts (a reserve of five to ten is useful, not a quota); there is no need to give every idea a publication date. A temporary cadence of up to three articles per week can help clear an approved backlog. Vary the interval and topic mix deliberately, keep closely related follow-ups in a sensible sequence, and skip Italian public holidays, Christmas Eve and New Year's Eve. Longer gaps are preferable to publishing filler.
 
 Draft first unless the user explicitly requests publication preparation. Use the requested location, or `_drafts/` by default. If a draft lives under `_posts/`, keep `published: false` until the user approves scheduling or publication.
 

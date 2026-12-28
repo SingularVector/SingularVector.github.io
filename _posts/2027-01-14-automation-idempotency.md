@@ -1,6 +1,6 @@
 ---
 title: "What Happens If My Automation Stops Halfway Through?"
-date: 2027-01-30
+date: 2027-01-14
 description: "See how retrying a partially completed job can duplicate data, and use a simple Bash experiment to understand idempotent automation."
 categories:
   - Linux
