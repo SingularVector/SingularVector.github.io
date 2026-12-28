@@ -24,6 +24,8 @@ Read [AGENTS.md](AGENTS.md) for repository instructions and [EDITORIAL_GUIDE.md]
 
 Inter 4.1 and JetBrains Mono 2.304 are self-hosted WOFF2 assets under `assets/fonts/`, with original licenses and upstream release references. `_sass/_site-fonts.scss` declares the faces with `font-display: swap`; the browser uses system fallbacks until they load. Code blocks disable ligatures so operators remain visually literal.
 
+Article pages use a capped reading column, an optional compact author rail and a table of contents that moves beside the text at 1180px. Below that width it stays inline and collapsible; articles without an index do not reserve a rail. Existing code examples retain Rouge highlighting and the local copy control.
+
 Keep the default root size responsive to the reader's browser settings, body text legible, and interactive focus visible. Use the darker graphite palette for new technical illustrations as described in the editorial guide; preserve useful older assets. The social card and comments iframe can be updated separately from the site's SCSS.
 
 ## Reading paths, tools and sharing

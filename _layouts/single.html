@@ -19,7 +19,7 @@ layout: default
   {% endunless %}
 {% endif %}
 
-<div id="main" role="main">
+<div id="main" role="main"{% if page.collection == 'posts' %} class="article-layout{% if page.author_profile or layout.author_profile or page.sidebar %} article-layout--with-sidebar{% endif %}"{% endif %}>
   {% include sidebar.html locale=locale %}
 
   <article class="page h-entry{% if page.collection == 'posts' %} page--post{% endif %}" itemscope itemtype="https://schema.org/CreativeWork"{% if page.locale %} lang="{{ page.locale }}"{% endif %}>
@@ -50,22 +50,29 @@ layout: default
 
       {% if page.collection == 'posts' %}{% include article-series.html %}{% endif %}
 
-      <section class="page__content e-content" itemprop="text">
+      {% if page.collection == 'posts' %}
+        {% assign post_toc_markup = '' %}
         {% if page.toc %}
-          {% if page.collection == 'posts' %}
-            {% include article-toc.html %}
-          {% else %}
+          {% capture post_toc_markup %}{% include article-toc.html %}{% endcapture %}
+          {% assign post_toc_markup = post_toc_markup | strip %}
+        {% endif %}
+        <div class="article-reading-grid{% if post_toc_markup != empty %} article-reading-grid--with-toc{% endif %}">
+          {{ post_toc_markup }}
+      {% endif %}
+      <section class="page__content e-content" itemprop="text">
+        {% if page.toc and page.collection != 'posts' %}
           <aside class="sidebar__right {% if page.toc_sticky %}sticky{% endif %}">
             <nav class="toc" aria-label="Table of contents">
               <header><h4 class="nav__title"><i class="fas fa-{{ page.toc_icon | default: 'file-alt' }}"></i> {{ page.toc_label | default: site.data.ui-text[locale].toc_label | default: "On this page" }}</h4></header>
               {% include toc.html sanitize=true html=content h_min=1 h_max=6 class="toc__menu" skip_no_ids=true %}
             </nav>
           </aside>
-          {% endif %}
         {% endif %}
         {{ content }}
         {% if page.link %}<div><a href="{{ page.link }}" class="btn btn--primary">{{ site.data.ui-text[locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
+
+      {% if page.collection == 'posts' %}</div>{% endif %}
 
       <footer class="page__meta">
         {% if site.data.ui-text[locale].meta_label %}

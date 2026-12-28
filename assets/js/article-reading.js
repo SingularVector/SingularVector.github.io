@@ -5,7 +5,7 @@
   if (!article) return;
   // This post-specific control owns copy feedback; leave non-post theme behavior alone.
   window.enable_copy_code_button = false;
-  var desktop = window.matchMedia('(min-width: 1024px)');
+  var desktop = window.matchMedia('(min-width: 1180px)');
   var toc = article.querySelector('.article-toc');
 
   function updateLayout() {
@@ -44,6 +44,7 @@
     var languageNode = code.closest('[class*="language-"]');
     var language = languageNode && languageNode.className.match(/language-([\w-]+)/);
     var labels = { powershell: 'PowerShell', bash: 'Bash', shell: 'Shell', json: 'JSON', yaml: 'YAML', python: 'Python', text: 'Output', plaintext: 'Output' };
+    label.className = 'article-code__language';
     label.textContent = language ? (labels[language[1]] || language[1]) : 'Code';
     var button = document.createElement('button');
     button.type = 'button';

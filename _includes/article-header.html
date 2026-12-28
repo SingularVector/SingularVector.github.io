@@ -11,8 +11,9 @@
 {% endfor %}
 <header class="article-header">
   <nav class="article-header__navigation" aria-label="Article navigation">
-    <a class="article-header__back" href="{{ '/articles/' | relative_url }}">All articles</a>
+    <a class="article-header__back" href="{{ '/articles/' | relative_url }}"><span aria-hidden="true">←</span> All articles</a>
     {% if article_topic %}
+      <span class="article-header__separator" aria-hidden="true">/</span>
       <a class="article-header__topic" href="{{ article_topic.id | prepend: '/topics/' | append: '/' | relative_url }}">{{ article_topic.title | escape }}</a>
     {% endif %}
   </nav>
