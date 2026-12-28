@@ -1,6 +1,24 @@
 @import url("https://giscus.app/themes/dark.css");
 
-/* This theme loads inside the Giscus iframe, where the site CSS cannot reach. */
+/* Giscus runs in its own iframe. Keep core colours in sync with
+   _sass/_design-system.scss; the upstream theme supplies the other states. */
+main {
+  --color-canvas-default: #171c23;
+  --color-canvas-overlay: #202832;
+  --color-canvas-inset: #12171d;
+  --color-canvas-subtle: #202832;
+  --color-border-default: #35434d;
+  --color-border-muted: #35434d;
+  --color-fg-default: #e9edf1;
+  --color-fg-muted: #b0bbc6;
+  --color-fg-subtle: #b0bbc6;
+  --color-accent-fg: #8bdace;
+  --color-accent-emphasis: #286b68;
+  --color-btn-primary-bg: #286b68;
+  --color-btn-primary-hover-bg: #347b77;
+  --color-btn-primary-text: #ffffff;
+}
+
 .gsc-main:has(> .gsc-reactions) {
   row-gap: 16px;
 }

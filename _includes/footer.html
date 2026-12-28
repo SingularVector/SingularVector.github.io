@@ -1,27 +1,30 @@
 {% assign locale = include.locale | default: site.locale %}
-{% unless site.atom_feed.hide %}
-  {% assign show_atom = true %}
-{% endunless %}
-{% if site.footer.links or show_atom %}
-<div class="page__footer-follow">
-  <ul class="social-icons">
-    {% if site.data.ui-text[locale].follow_label %}
-      <li><strong>{{ site.data.ui-text[locale].follow_label }}</strong></li>
-    {% endif %}
+<div class="site-footer">
+  <div class="site-footer__identity">
+    <a class="site-footer__brand" href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/images/site/favicon.svg' | relative_url }}" width="34" height="34" alt="">
+      <strong>{{ site.title | escape_once | strip }}</strong>
+    </a>
+    <p>Practical automation. Beyond the script.</p>
+  </div>
 
-    {% if site.footer.links %}
+  <nav class="site-footer__links" aria-label="Footer navigation">
+    <ul>
+      <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+      {% assign privacy_page = site.pages | where: "permalink", "/privacy/" | first %}
+      {% if privacy_page %}
+        {% unless privacy_page.published == false %}
+          <li><a href="{{ '/privacy/' | relative_url }}">Privacy &amp; Cookies</a></li>
+        {% endunless %}
+      {% endif %}
+      {% assign home_url = '/' | absolute_url %}
       {% for link in site.footer.links %}
-        {% if link.label and link.url %}
+        {% if link.label and link.url and link.url != home_url and link.url != site.url %}
           <li><a href="{{ link.url }}" rel="nofollow noopener noreferrer{% if link.rel %} {{ link.rel }}{% endif %}"><i class="{{ link.icon | default: 'fas fa-link' }}" aria-hidden="true"></i> {{ link.label | escape_once | strip }}</a></li>
         {% endif %}
       {% endfor %}
-    {% endif %}
+    </ul>
+  </nav>
 
-    {% unless site.atom_feed.hide %}
-      <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> {{ site.data.ui-text[locale].feed_label | default: "Feed" }}</a></li>
-    {% endunless %}
-  </ul>
+  <div class="page__footer-copyright">&copy; {% assign site_time = site.time | date: '%Y' %}{% if site.footer.since and site_time != site.footer.since %}{{ site.footer.since }} - {% endif %}{{ site_time }} <a href="{{ site.copyright_url | default: site.url }}">{{ site.copyright | default: site.title | escape_once | strip }}</a>. {{ site.data.ui-text[locale].powered_by | default: "Powered by" }} <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
 </div>
-{% endif %}
-
-<div class="page__footer-copyright">&copy; {% assign site_time = site.time | date: '%Y' %}{% if site.footer.since and site_time != site.footer.since %}{{ site.footer.since }} - {% endif %}{{ site_time }} <a href="{{ site.copyright_url | default: site.url }}">{{ site.copyright | default: site.title | escape_once | strip }}</a>. {{ site.data.ui-text[locale].powered_by | default: "Powered by" }} <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>

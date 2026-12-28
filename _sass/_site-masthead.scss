@@ -27,17 +27,10 @@
   }
 
   .site-mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    display: block;
+    flex: 0 0 34px;
     width: 34px;
     height: 34px;
-    border: 1px solid $site-line;
-    border-radius: $site-radius;
-    background: $site-terminal;
-    color: $site-accent;
-    font: 600 18px/1 $site-font-mono;
-    letter-spacing: -1px;
   }
 
   .visible-links a {

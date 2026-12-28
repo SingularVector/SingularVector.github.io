@@ -84,3 +84,21 @@ the article teaches.
    check crop, text fit, label contrast, direction of connectors and values.
    The source asset should be complete without requiring JavaScript or a new
    build dependency. Preserve existing published image URLs.
+
+## Site identity
+
+- `site/favicon.svg` is the editable master for the mint terminal prompt.
+  Use it in the masthead and footer. Export the corresponding 16/32 px PNGs,
+  16/32/48 px ICO, 180 px Apple touch icon, 192/512 px Android icons and
+  150 px Windows tile from this geometry. Provide an opaque terminal
+  background for home-screen and tile icons. Keep the monochrome Safari
+  mask aligned with the same prompt.
+- `site/social-card.svg` is the editable 1200 × 630 fallback social preview.
+  Export it as `site/social-card.png` after editing so the existing Open
+  Graph configuration continues to work. Use the site palette and slogan;
+  article-specific social images may still override this fallback.
+- `site/logo.jpg` is the author's personal avatar, not the site mark.
+  Preserve that distinction.
+- Update the manifest, tile colour and browser theme colour if the shared
+  background token changes. Inspect the exported social card and small
+  favicon at their actual sizes.

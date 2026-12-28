@@ -9,7 +9,7 @@
           <a class="site-logo" href="{{ '/' | relative_url }}"><img src="{{ logo_path | relative_url }}" alt="{{ site.masthead_title | default: site.title }}"></a>
         {% endunless %}
         <a class="site-title" href="{{ '/' | relative_url }}"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>
-          {% if logo_path == empty %}<span class="site-mark" aria-hidden="true">❯_</span>{% endif %}
+          {% if logo_path == empty %}<img class="site-mark" src="{{ '/assets/images/site/favicon.svg' | relative_url }}" width="34" height="34" alt="" aria-hidden="true">{% endif %}
           <span class="site-wordmark">
             {{ site.masthead_title | default: site.title | escape_once | strip }}
             {% if site.subtitle %}<span class="site-subtitle">{{ site.subtitle | escape_once | strip }}</span>{% endif %}

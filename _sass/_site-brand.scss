@@ -1,0 +1,132 @@
+// Final brand details: footer and About. Keep the existing feed and profile.
+.page__footer {
+  border-top: 1px solid $site-line;
+
+  > footer {
+    box-sizing: border-box;
+    max-width: 1180px;
+    padding: 0 30px 28px;
+    margin-top: 0;
+  }
+}
+
+.site-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 20px 32px;
+  padding-top: 16px;
+  font-size: $site-font-meta;
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: $site-ink;
+    font-size: 17px;
+    letter-spacing: -.025em;
+  }
+
+  &__identity p {
+    margin: 6px 0 0;
+    color: $site-muted;
+  }
+
+  &__links ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    column-gap: 18px;
+    row-gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 36px;
+    color: $site-ink;
+  }
+
+  &__links a:hover { color: $site-accent; }
+
+  .page__footer-copyright {
+    grid-column: 1 / -1;
+    border-top: 1px solid $site-line;
+    padding-top: 16px;
+    font-size: $site-font-meta;
+    line-height: 1.65;
+  }
+}
+
+.page__footer .site-footer__brand { color: $site-ink; }
+.site-follow + .site-footer { padding-top: 0; }
+
+.about-page {
+  #main { max-width: 1180px; }
+
+  .page__inner-wrap > header {
+    border-bottom: 1px solid $site-line;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+  }
+
+  .page__title {
+    font-size: clamp(1.625rem, 3vw, 2.25rem);
+    letter-spacing: -.025em;
+    line-height: 1.2;
+  }
+
+  .page__content {
+    font-size: $site-font-body;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+
+    > p { max-width: 70ch; }
+    > h2 {
+      margin-top: 1.8em;
+      font-size: 1.35em;
+      letter-spacing: -.025em;
+      line-height: 1.3;
+    }
+    > h2:first-of-type { margin-top: 0; }
+
+    > h2:first-of-type + p {
+      border-inline-start: 2px solid $site-accent;
+      padding-inline-start: 16px;
+      color: $site-ink;
+      font-size: $site-font-body-large;
+      line-height: 1.7;
+    }
+
+    .toc {
+      border: 1px solid $site-line;
+      background: $site-terminal;
+
+      .nav__title {
+        color: $site-ink;
+        background: $site-surface;
+      }
+
+      a { color: $site-muted; }
+      a:hover { color: $site-accent; }
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .page__footer > footer { padding-inline: 22px; }
+  .site-footer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    &__links ul { justify-content: flex-start; }
+    &__links a { min-height: 44px; }
+  }
+}
+
+@media (max-width: 380px) {
+  .page__footer > footer { padding-inline: 16px; }
+}
