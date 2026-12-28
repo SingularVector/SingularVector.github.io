@@ -1,0 +1,65 @@
+// SingularVector design tokens. Import before Minimal Mistakes (LibSass-compatible).
+// Keep the original theme partials untouched; site-specific rules consume these tokens.
+$site-background: #171c23;
+$site-surface: #202832;
+$site-terminal: #12171d;
+$site-line: #35434d;
+$site-control-border: #677784;
+$site-ink: #e9edf1;
+$site-muted: #b0bbc6;
+$site-accent: #8bdace;
+$site-accent-hover: #b2e9e0;
+$site-accent-strong: #286b68;
+$site-accent-visited: #a1c9c4;
+$site-warning: #f0bf78;
+
+$site-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$site-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+$site-font-body: 1.0625rem; // 17px at the default root size
+$site-font-body-large: 1.125rem; // 18px
+$site-font-meta: 0.8125rem; // 13px
+$site-font-code: 0.875rem; // 14px
+
+$site-space-1: 4px;
+$site-space-2: 8px;
+$site-space-3: 12px;
+$site-space-4: 16px;
+$site-space-5: 24px;
+$site-space-6: 32px;
+$site-space-7: 48px;
+$site-radius: 6px;
+
+// Overrides must precede the selected skin and its !default variables.
+$background-color: $site-background;
+$code-background-color: $site-terminal;
+$code-background-color-dark: $site-terminal;
+$text-color: $site-ink;
+$muted-text-color: $site-muted;
+$border-color: $site-line;
+$form-background-color: $site-surface;
+$footer-background-color: $site-terminal;
+$primary-color: $site-accent-strong; // Theme places white text on this colour.
+$link-color: $site-accent;
+$link-color-hover: $site-accent-hover;
+$link-color-visited: $site-accent-visited;
+$masthead-link-color: $site-ink;
+$masthead-link-color-hover: $site-accent;
+$navicon-link-color-hover: $site-accent;
+$focus-color: $site-accent;
+$active-color: $site-accent;
+$global-font-family: $site-font-sans;
+$header-font-family: $site-font-sans;
+$caption-font-family: $site-font-sans;
+$sans-serif: $site-font-sans;
+$sans-serif-narrow: $site-font-sans;
+$monospace: $site-font-mono;
+$border-radius: $site-radius;
+
+// Retain the theme's language-aware syntax highlighting, with a matching base.
+$base00: $site-terminal;
+$base01: $site-surface;
+$base02: $site-line;
+$base03: $site-muted;
+$base04: $site-muted;
+$base05: $site-ink;
+$base06: $site-line; // Highlighted line background in this theme.

@@ -5,42 +5,60 @@ search: false
 
 @charset "utf-8";
 
+@import "design-system";
+@import "site-fonts";
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
 
-$site-accent: #8bdace;
-
+// A stable root scale keeps navigation and page chrome readable at every width.
 html {
-    font-size: 12px; // originally 16px
-
-    @include breakpoint($medium) {
-        font-size: 14px; // originally 18px
-    }
-
-    @include breakpoint($large) {
-        font-size: 16px; // originally 20px
-    }
-
-    @include breakpoint($x-large) {
-        font-size: 18px; // originally 22px
-    }
+    font-size: 100%;
 }
 
-// Site-owned homepage styles; keep separate from upstream theme files.
+body {
+    line-height: 1.6;
+}
+
+// Preserve keyboard focus and the literal appearance of command operators.
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+    outline: 2px solid $site-accent;
+    outline-offset: $site-space-1;
+}
+
+code, pre, kbd, samp {
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "calt" 0;
+}
+
+// The upstream primary variable is used for both filled controls and thin
+// foreground graphics. Keep the filled controls dark, and use mint for icons.
+.navicon, .navicon::before, .navicon::after,
+.greedy-nav .visible-links a::before {
+    background: $site-accent;
+}
+.greedy-nav__toggle:hover .navicon,
+.greedy-nav__toggle:hover .navicon::before,
+.greedy-nav__toggle:hover .navicon::after {
+    background: $site-accent-hover;
+}
+.greedy-nav__toggle.close .navicon,
+.greedy-nav__toggle.close:hover .navicon {
+    background: transparent;
+}
+.search__toggle { color: $site-accent; }
+.search__toggle:hover { color: $site-accent-hover; }
+
+// Notices in historical posts keep their meaning and readable links.
+.notice, [class^="notice--"], .markdown-alert {
+    a { color: $site-accent; text-decoration: underline; }
+    a:hover { color: $site-accent-hover; }
+}
+.notice--warning, .markdown-alert-warning {
+    border-inline-start: 3px solid $site-warning;
+}
+
+// Site-owned styles; layout changes are handled separately.
 @import "homepage";
-
-// Site-owned topic hub, archive and search-page styling.
 @import "discovery";
-
-// Compact desktop reading size for posts; retain existing mobile typography.
-@include breakpoint($large) {
-    .page--post .page__content {
-        font-size: 16px;
-    }
-}
-
-// Site-owned article reading layout.
 @import "article-reading";
-
-// Site-owned reading paths, tools index and RSS invitation.
 @import "reading-paths";

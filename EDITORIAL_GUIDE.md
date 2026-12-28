@@ -104,7 +104,14 @@ Use meaningful comments and readable formatting in code: four spaces, braces on 
 
 ## Illustrations and references
 
-Use a diagram when it explains a relationship, flow, boundary or before/after state more clearly than prose. Prefer editable SVGs for technical illustrations and the existing restrained palette. Keep labels readable, include alt text and inspect the rendered image.
+Use a diagram when it explains a relationship, flow, boundary or before/after state more clearly than prose. Prefer original, editable SVGs for technical illustrations.
+
+The default illustration style for new articles is **terminal-inspired technical illustration**, consistent with the site's dark theme and branded social card (`assets/images/site/social-card.svg`):
+
+- Use the shared design palette in `_sass/_design-system.scss`: graphite (`#171c23`), slate (`#202832`), terminal (`#12171d`), muted outlines (`#35434d`), mint (`#8bdace`) for active relationships and highlights, off-white (`#e9edf1`) and muted grey (`#b0bbc6`) for text. Reserve amber (`#f0bf78`) for warnings or states requiring attention. Existing diagrams and the branded social card using the earlier graphite palette remain valid.
+- Show a concrete technical relationship with simple, recognisable infrastructure symbols, optionally using subtle dimensional or isometric shapes. Use JetBrains Mono (or a suitable monospaced fallback) for commands, paths and identifiers, and Inter (or a suitable sans-serif fallback) for explanations.
+- Give each image one main concept. Avoid decorative clutter, excessive text and invented output. Make labels readable at article width and supply useful alt text; inspect the rendered result.
+- Treat `assets/images/linux-storage/busy-mount.svg` as the first reference for this visual language, not a mandatory layout for every subject. Keep useful existing diagrams and screenshots; use a different treatment when the content calls for it. No retrospective redesign solely for stylistic uniformity.
 
 Screenshots must represent the current implementation. Label mock reports and synthetic data honestly. Update or remove an obsolete visual when the design changes.
 

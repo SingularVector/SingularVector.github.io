@@ -18,6 +18,14 @@ Search, 404, synthetic reports and the Google verification file are utility reso
 
 Read [AGENTS.md](AGENTS.md) for repository instructions and [EDITORIAL_GUIDE.md](EDITORIAL_GUIDE.md) for the writing voice, article selection, publication workflow and discovery conventions. The editorial guide is also the portable file to upload to another chat. Keep these repository copies current; uploaded copies need replacing when the rules change. Both files are excluded from the generated site.
 
+## Visual design system
+
+`_sass/_design-system.scss` is the source of truth for the site palette, font stacks, reading sizes, spacing scale and corner radius. It is imported before the Minimal Mistakes skin and theme, so their default variables inherit the same design without editing upstream partials. Homepage, discovery, article-reading and reading-path styles use those shared tokens.
+
+Inter 4.1 and JetBrains Mono 2.304 are self-hosted WOFF2 assets under `assets/fonts/`, with original licenses and upstream release references. `_sass/_site-fonts.scss` declares the faces with `font-display: swap`; the browser uses system fallbacks until they load. Code blocks disable ligatures so operators remain visually literal.
+
+Keep the default root size responsive to the reader's browser settings, body text legible, and interactive focus visible. Use the darker graphite palette for new technical illustrations as described in the editorial guide; preserve useful older assets. The social card and comments iframe can be updated separately from the site's SCSS.
+
 ## Reading paths, tools and sharing
 
 - `_data/reading_paths.yml` defines ordered paths using article filenames without `.md`. The first topic is the series panel's destination; paths may also appear on other relevant topic pages. Each step needs a short description of the problem it helps solve. Keep each article in one primary path so its series panel has a clear home.

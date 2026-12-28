@@ -45,7 +45,8 @@ These instructions apply throughout this repository. Before writing, revising or
 - Use direct PowerShell arguments for simple calls. Prefer splatting for calls with several parameters when it makes the example easier to read. Use descriptive splat names, aligned equals signs and one parameter per line so the call is easy to follow and maintain.
 - Readability is a primary requirement. Comment code generously to explain its purpose, logical steps, assumptions and decisions, including in article examples and companion scripts. Keep comments useful and accurate as the code changes; favour clarity over clever shortcuts or compressed code.
 - Keep examples short in the article. Put long runnable companions under `assets/code/` or link to the maintained source repository.
-- Use informative SVG diagrams when they clarify a concept. Match the restrained site palette, provide useful alt text and inspect the rendered result. Do not add decorative images just to fill space.
+- Use the shared design tokens in `_sass/_design-system.scss` for site-owned styles; preserve Inter and JetBrains Mono as self-hosted webfonts with their licenses. Keep component styles outside upstream Minimal Mistakes partials.
+- Use original, informative SVG diagrams when they clarify a concept. Follow the terminal-inspired visual standard in the editorial guide, provide useful alt text and inspect the rendered result. Preserve useful existing illustrations; do not add decorative images just to fill space.
 
 ## Changelog conventions for software projects
 

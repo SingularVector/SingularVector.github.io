@@ -1,4 +1,4 @@
-/* Article-only refinements; retain the established body font sizes. */
+/* Article-only refinements, using the shared reading typography. */
 .page--post {
   min-width: 0;
 
@@ -7,10 +7,11 @@
   .article-header__navigation a { text-underline-offset: 0.2em; }
   .article-header__back { color: $muted-text-color; }
   .article-header__topic { color: $site-accent; }
-  .page__title { line-height: 1.16; letter-spacing: -0.025em; overflow-wrap: anywhere; }
+  .page__title { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.16; letter-spacing: -0.025em; overflow-wrap: anywhere; }
   .article-header__description { max-width: 65ch; margin: 0.9em 0; color: $muted-text-color; font-size: 1em; line-height: 1.65; }
-  .article-header__meta { display: flex; gap: 0.45em 1.25em; flex-wrap: wrap; margin: 1em 0 0; font-size: 0.7em; line-height: 1.7; color: $muted-text-color; }
-  .page__content { line-height: 1.75; overflow-wrap: break-word; }
+  .article-header__meta { display: flex; gap: 0.45em 1.25em; flex-wrap: wrap; margin: 1em 0 0; font-family: $site-font-mono; font-size: $site-font-meta; line-height: 1.7; color: $muted-text-color; }
+  .page__content { font-size: $site-font-body; line-height: 1.75; overflow-wrap: break-word; }
+  @include breakpoint($large) { .page__content { font-size: $site-font-body-large; } }
   .page__content > p { margin-bottom: 1.2em; }
   .page__content h2 { margin-top: 2em; line-height: 1.3; }
   .page__content > h2:first-of-type { margin-top: 1em; }
@@ -24,10 +25,10 @@
   .article-toc-wrap { margin-bottom: 1.6em; }
 
   .article-code { margin-bottom: 0; border: 1px solid $border-color; border-radius: $border-radius; overflow: hidden; }
-  .article-code__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: 0.45em 0.8em; border-bottom: 1px solid $border-color; font: 12px/1.5 $sans-serif; color: $muted-text-color; background: $code-background-color; }
-  .article-code__copy { padding: 0.45em 0.7em; min-height: 36px; border: 1px solid $border-color; border-radius: 3px; background: transparent; color: $text-color; font: inherit; cursor: pointer; }
+  .article-code__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: 0.45em 0.8em; border-bottom: 1px solid $border-color; font-family: $site-font-sans; font-size: $site-font-meta; line-height: 1.5; color: $muted-text-color; background: $site-surface; }
+  .article-code__copy { padding: 0.45em 0.7em; min-height: 36px; border: 1px solid $site-control-border; border-radius: $site-radius; background: transparent; color: $text-color; font: inherit; cursor: pointer; }
   .article-code__copy.is-copied { border-color: $site-accent; color: $site-accent; }
-  .article-code pre { font-size: 13px; line-height: 1.65; overflow-x: auto; max-width: 100%; white-space: pre; }
+  .article-code pre { font-size: $site-font-code; line-height: 1.65; overflow-x: auto; max-width: 100%; white-space: pre; }
   .article-code pre code { white-space: pre; overflow-wrap: normal; word-break: normal; }
   .article-pagination { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1em; clear: both; padding-top: 1.8em; }
   .article-pagination a { display: block; padding: 1em; border: 1px solid $border-color; border-radius: $border-radius; text-decoration: none; }
@@ -56,7 +57,7 @@
     .author__avatar img { width: 40px; }
     .author__content { padding-inline: 12px 125px; vertical-align: middle; }
     .author__name { font-size: 14px; }
-    .article-author__toggle { position: absolute; top: 0.8em; right: 0; min-height: 44px; padding: 0.5em 0.65em; border: 1px solid $border-color; border-radius: 3px; background: transparent; color: $text-color; font: 12px/1.4 $sans-serif; cursor: pointer; }
+    .article-author__toggle { position: absolute; top: 0.8em; right: 0; min-height: 44px; padding: 0.5em 0.65em; border: 1px solid $site-control-border; border-radius: $site-radius; background: transparent; color: $text-color; font: 12px/1.4 $sans-serif; cursor: pointer; }
     .author__urls-wrapper { display: block; }
     .author__urls-wrapper > button { display: none; }
     &:not(.is-expanded) .author__bio, &:not(.is-expanded) .author__urls-wrapper { display: none; }
@@ -81,10 +82,7 @@
   }
   .page--post {
     .article-header { margin-bottom: 1.4em; }
-    .page__title { font-size: 2em; }
-    .article-header__meta { font-size: 12px; }
     .article-toc { font-size: 14px; }
-    .article-code pre { font-size: 12px; }
   }
 }
 @media (max-width: 600px) {
