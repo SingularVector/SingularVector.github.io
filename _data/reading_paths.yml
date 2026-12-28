@@ -70,3 +70,21 @@
       description: Follow management relationships and understand the reporting scope.
     - post: 2020-08-12-Get-User-Group-Membership
       description: Query nested membership with deliberate object types and directory boundaries.
+
+- id: powershell-unattended
+  title: PowerShell automation beyond the interactive session
+  topics: [powershell]
+  description: Know what Windows Task Scheduler actually runs, how the script accesses its files, how it reports failures and what happens when jobs overlap.
+  steps:
+    - post: 2026-11-11-powershell-74-end-of-support-scheduled-tasks
+      description: Check which executable, runtime and account are running the task.
+    - post: 2027-01-17-powershell-script-working-directory
+      description: Keep script-owned files independent of the starting directory.
+    - post: 2027-01-23-powershell-scheduled-task-network-share
+      description: Check the logon identity and network permissions instead of relying on a mapped drive.
+    - post: 2027-01-20-powershell-script-failed-exit-code-zero
+      description: Return a useful process exit code when the job cannot complete.
+    - post: 2026-10-24-PowerShell-New-LogEntry-Revised
+      description: Leave useful logs when nobody is there to watch the console.
+    - post: 2027-02-07-powershell-scheduled-task-overlapping-runs
+      description: Decide what should happen when the next trigger arrives before the current job finishes.

@@ -92,7 +92,7 @@ Examples must name their environment and assumptions where those affect the outc
 
 Record what was actually verified in project documentation and work reports, not as routine development-status commentary in articles. Keep CI results, regression-test counts and pending validation behind the scenes unless an experiment itself teaches the reader something or a finding materially affects use. Avoid inventories of test cases and development-status recaps; the article is for the reader, not a testing diary. Preserve reader-facing compatibility and safety limitations, and never imply that an illustrative example was executed. A parser check is not an execution test; local mocks are not a Windows/SQL acceptance run; a build is not deployment; an HTTP response is not evidence of Google indexing.
 
-Use meaningful comments and readable formatting in code: four spaces, braces on separate lines, aligned PowerShell splats, blank lines between logical steps and straightforward control flow. Prefer `switch` over lengthy `if`/`elseif` chains where appropriate. Keep long implementations out of the article body and link to the companion file or repository.
+Use meaningful comments and readable formatting in code: four spaces, braces on separate lines, aligned PowerShell splats, blank lines between logical steps and straightforward control flow. Leave a blank line between distinct operations inside a block (for example reading data and writing a log entry) and before an explicit return or exit after other statements; avoid crowding unrelated actions together. Prefer `switch` over lengthy `if`/`elseif` chains where appropriate. Keep long implementations out of the article body and link to the companion file or repository.
 
 ## Illustrations and references
 
