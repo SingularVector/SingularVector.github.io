@@ -1,88 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="576" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="740" viewBox="0 0 800 740" role="img" aria-labelledby="title desc">
   <title id="title">Why a Linux filesystem remains busy</title>
-  <desc id="desc">The temporary filesystem mounted at /tmp/sv-mount-lab is referenced by Bash, whose current directory is inside the mount, and tail, which has demo.log open and inherits the current directory. Unmounting fails until both references are released.</desc>
+  <desc id="desc">The mounted tmpfs at /tmp/sv-mount-lab is referenced by Bash's current working directory. Tail inherits that directory and also has demo.log open for reading. The normal unmount fails until the references are released.</desc>
   <defs>
-    <linearGradient id="disk-top" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#455b69"/>
-      <stop offset="1" stop-color="#33414f"/>
-    </linearGradient>
-    <linearGradient id="disk-side" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#354451"/>
-      <stop offset="1" stop-color="#26303c"/>
-    </linearGradient>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#8bdace" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <marker id="reference-arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 2 L10 6 L2 10" fill="none" stroke="#8bdace" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
+    <linearGradient id="folder-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#35434d"/>
+      <stop offset="1" stop-color="#202832"/>
+    </linearGradient>
   </defs>
-
   <style>
-    text { font-family: Arial, Helvetica, sans-serif; fill: #eef1f5; }
-    .mono { font-family: Menlo, Consolas, monospace; }
-    .muted { fill: #b1bac7; }
-    .teal { fill: #8bdace; }
-    .amber { fill: #f0bf78; }
-    .outline { stroke: #424a57; stroke-width: 2; }
-    .reference { fill: none; stroke: #8bdace; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+    text { font-family: Inter, Arial, Helvetica, sans-serif; fill: #e9edf1; }
+    .mono { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; }
+    .muted { fill: #b0bbc6; }
+    .mint { fill: #8bdace; }
+    .warning { fill: #f0bf78; }
+    .panel { fill: #202832; stroke: #35434d; stroke-width: 2; }
+    .reference { fill: none; stroke: #8bdace; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#reference-arrow); }
+    .icon { fill: none; stroke: #8bdace; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   </style>
 
-  <!-- Terminal-inspired frame, using the SingularVector site palette. -->
-  <rect x="1" y="1" width="1198" height="718" rx="20" fill="#252a34" stroke="#424a57" stroke-width="2"/>
-  <rect x="34" y="30" width="1132" height="138" rx="13" fill="#202630" class="outline"/>
-  <circle cx="58" cy="50" r="5" fill="#8bdace"/>
-  <circle cx="75" cy="50" r="5" fill="#738393"/>
-  <circle cx="92" cy="50" r="5" fill="#738393"/>
-  <path d="M34 65 H1166" stroke="#424a57" stroke-width="2"/>
-  <text x="58" y="108" class="mono teal" font-size="29">$</text>
-  <text x="88" y="108" class="mono" font-size="29">sudo umount /tmp/sv-mount-lab</text>
-  <circle cx="67" cy="140" r="11" fill="none" stroke="#f0bf78" stroke-width="2"/>
-  <path d="M67 134 V141 M67 146 V147" stroke="#f0bf78" stroke-width="2" stroke-linecap="round"/>
-  <text x="88" y="149" class="mono amber" font-size="28">target is busy</text>
+  <!-- Terminal: the actual lab command and diagnostic state. -->
+  <rect x="1" y="1" width="798" height="738" rx="14" fill="#171c23" stroke="#35434d" stroke-width="2"/>
+  <rect x="24" y="24" width="752" height="134" rx="10" fill="#12171d" stroke="#35434d" stroke-width="2"/>
+  <path d="M24 64 H776" stroke="#35434d" stroke-width="2"/>
+  <path d="M44 38 L53 44 L44 50 M59 50 H70" class="icon"/>
+  <text x="88" y="50" class="mono muted" font-size="28">Terminal 1</text>
+  <text x="44" y="103" class="mono mint" font-size="28">$</text>
+  <text x="72" y="103" class="mono" font-size="28">sudo umount /tmp/sv-mount-lab</text>
+  <circle cx="56" cy="132" r="11" fill="none" stroke="#f0bf78" stroke-width="2.5"/>
+  <path d="M56 126 V133 M56 137 V138" stroke="#f0bf78" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="82" y="141" class="mono warning" font-size="28" font-weight="700">target is busy</text>
 
-  <!-- Mount: a dimensional storage symbol rather than a character or mascot. -->
-  <rect x="36" y="205" width="418" height="398" rx="16" fill="#2b313d" class="outline"/>
-  <text x="64" y="248" class="teal" font-size="26" font-weight="700">MOUNTED FILESYSTEM</text>
+  <!-- Terminal 2 processes. The access chips distinguish cwd and open file. -->
+  <text x="24" y="200" class="mono muted" font-size="28">Terminal 2</text>
+  <rect x="24" y="216" width="350" height="166" rx="10" class="panel"/>
+  <rect x="44" y="236" width="54" height="54" rx="8" fill="#12171d" stroke="#677784" stroke-width="2"/>
+  <path d="M56 250 L67 263 L56 276 M73 276 H87" class="icon"/>
+  <text x="112" y="274" class="mono" font-size="35" font-weight="700">bash</text>
+  <path d="M44 307 H354" stroke="#35434d" stroke-width="2"/>
+  <text x="44" y="346" class="mono mint" font-size="28" font-weight="700">cwd</text>
+  <text x="115" y="346" class="muted" font-size="27">Working directory</text>
 
-  <g transform="translate(245 347)">
-    <ellipse cx="0" cy="77" rx="132" ry="31" fill="#202630" opacity=".8"/>
-    <path d="M-122 5 V53 C-122 74 122 74 122 53 V5Z" fill="url(#disk-side)" stroke="#738393" stroke-width="2"/>
-    <ellipse cx="0" cy="5" rx="122" ry="36" fill="url(#disk-top)" stroke="#738393" stroke-width="2"/>
-    <path d="M-122 -35 V8 C-122 29 122 29 122 8 V-35Z" fill="url(#disk-side)" stroke="#738393" stroke-width="2"/>
-    <ellipse cx="0" cy="-35" rx="122" ry="36" fill="url(#disk-top)" stroke="#8bdace" stroke-width="2.5"/>
-    <ellipse cx="0" cy="-35" rx="78" ry="21" fill="none" stroke="#8bdace" stroke-opacity=".6" stroke-width="2"/>
-    <ellipse cx="0" cy="-35" rx="26" ry="8" fill="#252a34" stroke="#8bdace" stroke-width="2"/>
-    <circle cx="89" cy="11" r="5" fill="#8bdace"/>
-    <circle cx="89" cy="53" r="5" fill="#8bdace"/>
-    <path d="M-90 13 H-63 M-90 55 H-63" stroke="#738393" stroke-width="3" stroke-linecap="round"/>
-  </g>
-  <text x="245" y="483" text-anchor="middle" class="mono" font-weight="700" font-size="34">tmpfs</text>
-  <text x="245" y="523" text-anchor="middle" class="mono muted" font-size="25">/tmp/sv-mount-lab</text>
-  <rect x="170" y="551" width="150" height="34" rx="17" fill="#4a3b2e" stroke="#f0bf78" stroke-width="1.5"/>
-  <text x="245" y="575" text-anchor="middle" class="amber" font-size="22" font-weight="700">IN USE</text>
+  <rect x="398" y="216" width="378" height="166" rx="10" class="panel"/>
+  <rect x="418" y="236" width="54" height="54" rx="8" fill="#12171d" stroke="#677784" stroke-width="2"/>
+  <path d="M432 249 H449 L459 259 V278 H432 Z M449 249 V259 H459 M438 266 H452 M438 272 H448" class="icon"/>
+  <text x="486" y="274" class="mono" font-size="35" font-weight="700">tail -f</text>
+  <path d="M418 307 H756" stroke="#35434d" stroke-width="2"/>
+  <text x="418" y="346" class="mono mint" font-size="28" font-weight="700">cwd + fd</text>
+  <text x="573" y="346" class="muted" font-size="27">Directory + file</text>
 
-  <!-- The processes reference the mount, with separate access types. -->
-  <path d="M730 302 H575 Q555 302 555 322 V346 Q555 365 535 365 H456" class="reference"/>
-  <path d="M730 506 H575 Q555 506 555 486 V450 Q555 430 535 430 H456" class="reference"/>
-  <circle cx="730" cy="302" r="5" fill="#8bdace"/>
-  <circle cx="730" cy="506" r="5" fill="#8bdace"/>
+  <!-- Mint indicates a live reference from each process into the mounted filesystem. -->
+  <path d="M199 382 V421 Q199 435 213 435 H306 Q320 435 320 449 V478" class="reference"/>
+  <path d="M587 382 V421 Q587 435 573 435 H494 Q480 435 480 449 V478" class="reference"/>
+  <circle cx="199" cy="382" r="5" fill="#8bdace"/>
+  <circle cx="587" cy="382" r="5" fill="#8bdace"/>
 
-  <g>
-    <rect x="730" y="205" width="434" height="177" rx="16" fill="#2b313d" class="outline"/>
-    <rect x="750" y="225" width="61" height="54" rx="7" fill="#202630" stroke="#738393" stroke-width="2"/>
-    <path d="M761 242 L771 252 L761 262 M780 262 H797" stroke="#8bdace" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="829" y="262" class="mono" font-size="34" font-weight="700">bash</text>
-    <text x="752" y="319" font-size="28" font-weight="700">Current directory</text>
-    <text x="752" y="352" class="mono muted" font-size="24">cwd → /tmp/sv-mount-lab</text>
-  </g>
-  <g>
-    <rect x="730" y="406" width="434" height="197" rx="16" fill="#2b313d" class="outline"/>
-    <rect x="750" y="426" width="61" height="54" rx="7" fill="#202630" stroke="#738393" stroke-width="2"/>
-    <path d="M765 439 H789 L797 447 V468 H765Z M789 439 V447 H797 M771 454 H791 M771 461 H785" fill="none" stroke="#8bdace" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="829" y="463" class="mono" font-size="32" font-weight="700">tail -f</text>
-    <text x="752" y="522" font-size="28" font-weight="700">Open file + directory</text>
-    <text x="752" y="557" class="mono muted" font-size="24">demo.log</text>
+  <!-- A folder/filesystem symbol is used instead of a physical disk: tmpfs lives in memory. -->
+  <rect x="24" y="480" width="752" height="236" rx="10" class="panel"/>
+  <text x="44" y="518" class="mono muted" font-size="28">Mounted filesystem</text>
+
+  <g transform="translate(49 542)">
+    <!-- Subtle dimensional planes represent a filesystem container, not hardware. -->
+    <path d="M0 24 L28 0 H101 L120 23 H158 L179 39 V110 L158 128 H0 Z" fill="#12171d" stroke="#677784" stroke-width="2"/>
+    <path d="M0 24 H101 L120 44 H158 L179 39 L158 23 H120 L101 0 H28 Z" fill="#35434d" stroke="#677784" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M158 44 L179 39 V110 L158 128 Z" fill="#202832" stroke="#677784" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M0 24 H101 L120 44 H158 V128 H0 Z" fill="url(#folder-face)" stroke="#8bdace" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M24 68 H47 L57 78 H88 V105 H24Z" class="icon"/>
+    <path d="M112 70 H134 L145 81 V107 H112 Z M134 70 V81 H145 M119 89 H137 M119 98 H132" fill="none" stroke="#b0bbc6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
   </g>
 
-  <path d="M36 626 H1164" stroke="#424a57" stroke-width="2"/>
-  <text x="36" y="664" font-size="25" class="muted">Stop tail to close its file.</text>
-  <text x="36" y="694" font-size="25" class="muted">Leave the mount from bash before unmounting.</text>
+  <text x="252" y="575" class="mono" font-size="38" font-weight="700">tmpfs</text>
+  <text x="252" y="615" class="mono muted" font-size="31">/tmp/sv-mount-lab</text>
+  <path d="M252 635 H744" stroke="#35434d" stroke-width="2"/>
+  <text x="252" y="677" class="mono" font-size="30">demo.log</text>
+  <rect x="548" y="650" width="196" height="42" rx="8" fill="#12171d" stroke="#f0bf78" stroke-width="2"/>
+  <text x="646" y="679" text-anchor="middle" class="warning" font-size="27" font-weight="700">In use</text>
 </svg>

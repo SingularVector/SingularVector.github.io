@@ -27,6 +27,8 @@ For this example, create a directory named `scan-demo` and put these four files 
 
 With these sizes, the two logs account for 3,072 bytes, the CSV for 512 and the file without an extension for 64.
 
+![Sample byte totals grouped by extension: logs 3,072 bytes, CSV 512 bytes and files without an extension 64 bytes.]({{ '/assets/images/python-directory-size/bytes-by-extension.svg' | relative_url }})
+
 ## Keep a Total for Each Extension
 
 Run this example from the directory that contains `scan-demo`. `Path("scan-demo")` points to the directory relative to where you run Python. `iterdir()` visits its immediate entries, and `is_file()` keeps the files.
