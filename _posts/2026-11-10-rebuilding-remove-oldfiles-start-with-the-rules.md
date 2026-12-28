@@ -82,7 +82,7 @@ Actual cleanup requires `Invoke-RetentionCleanup -Execute`; without that switch,
 
 Execution scans again rather than trusting yesterday's report. An incomplete scan blocks deletion for that rule. Each candidate is rechecked before and after confirmation, including its scope, protection markers, timestamp and length. A prompt can sit open while someone gets coffee. The filesystem rarely agrees to wait with them.
 
-These checks reduce ordinary surprises; they do not lock the filesystem or make deletion reversible. The test suite uses disposable files and fixed timestamps to check selection boundaries, protection and failure paths. Live SQL acceptance and on-demand scheduled-task tests passed in the December lab; deployment still requires testing your intended account, paths and schedule.
+These checks reduce ordinary surprises; they do not lock the filesystem or make deletion reversible. Before scheduling a cleanup, try it with disposable data using the account and paths you intend to use.
 
 {% assign cleanup_part_two = site.posts | where: "slug", "remove-oldfiles-when-a-report-becomes-a-delete" | first %}
 
@@ -91,4 +91,4 @@ That gives us a useful foundation: explain the selection, inspect the result, an
 ### Further Reading
 
 - [Original cleanup article]({% post_url 2018-12-27-PowerShell-Delete-Files-Older-Than-Days %})
-- [Implementation and operations guide](https://github.com/SingularVector/Remove-Old-Files/blob/29762114b648585b9e368a7cc8c2a1d66c7f0096/docs/implementation-guide.md)
+- [Implementation and operations guide](https://github.com/SingularVector/Remove-Old-Files/blob/v2.0.0/docs/implementation-guide.md)

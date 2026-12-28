@@ -23,7 +23,14 @@ In this article, I'll show you how to establish an SFTP connection, upload and d
 
 ## Getting started with PowerScp
 
-PowerScp is available on [GitHub](https://github.com/SingularVector/PowerScp). Once you have downloaded or cloned the repository, open PowerShell in the module's directory and import it:
+The examples in this article use the current development version of PowerScp, available on the [`develop` branch on GitHub](https://github.com/SingularVector/PowerScp/tree/develop). To clone that branch on Windows, run:
+
+```powershell
+git clone --branch develop https://github.com/SingularVector/PowerScp.git
+cd PowerScp
+```
+
+From the module's directory, import it:
 
 ```powershell
 Import-Module ./PowerScp.psd1
@@ -72,9 +79,7 @@ Let's assume we have a file called `report.csv` in our current directory that we
 Send-ScpItem -Session $session -LocalPath './report.csv' -RemotePath '/incoming' -WhatIf
 ```
 
-As with many native PowerShell cmdlets, PowerScp supports `-WhatIf`, allowing us to preview the operation before actually performing it.
-
-The examples illustrate the intended behaviour and still need live verification on Windows against an SFTP server. For your first test, use a disposable file and a dedicated directory on the server. Once we are happy with the destination, we can remove `-WhatIf` to perform the actual upload. Remember that `-WhatIf` still uses the open session; it is not an offline test.
+As with many native PowerShell cmdlets, PowerScp supports `-WhatIf`, allowing us to preview the upload without transferring the file. It still requires an open session. Start with a disposable file and a dedicated directory on the server. Once we are happy with the destination, we can remove `-WhatIf`.
 
 If the remote directory does not exist, PowerScp will attempt to create it for us, provided our account has sufficient permissions.
 
@@ -137,6 +142,6 @@ If the upload raises an error, the `finally` block still runs during normal scri
 
 We've only scratched the surface of what PowerScp can do. The module also supports remote directory listings, file checksums, directory synchronisation and protocols other than SFTP.
 
-If you want to explore it further, the source code and documentation are available on [GitHub](https://github.com/SingularVector/PowerScp).
+If you want to explore it further, the [development branch](https://github.com/SingularVector/PowerScp/tree/develop) includes the source code and documentation for the version used here.
 
 As always, if you have suggestions or a particular file transfer scenario you'd like to see covered, let me know!

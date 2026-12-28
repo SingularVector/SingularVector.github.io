@@ -284,6 +284,8 @@ It is also not a distributed lock between different machines.
 
 Finally, different paths referring to the same physical file can result in different mutex names, so if multiple processes are writing to one log file, use a consistent path.
 
+When checking concurrent logging, I care about whether the resulting file contains all the expected messages without duplicates, not just whether the code uses a mutex.
+
 ## Redacting message content
 
 Logs have an annoying tendency to become accidental credential databases.
@@ -326,32 +328,6 @@ No collection of regular expressions can identify every possible secret in every
 A bare token, some obscure application field or differently structured data may still get through.
 
 The safest password to redact is still the one you never send to the logging function in the first place.
-
-## Testing the behaviour
-
-While rewriting the function I also spent quite a bit of time on the Pester tests.
-
-The current test suite covers formatting, severity levels, pipeline behaviour, buffering, redaction and conflicting parameter combinations.
-
-There are also regression tests around the less exciting things that usually become very exciting at 2 AM: failed writes, retry behaviour, literal replacement strings and automatically generated paths.
-
-For concurrency testing I start three separate PowerShell processes.
-
-Each process writes twenty entries directly and buffers another twenty before flushing them.
-
-At the end I expect exactly 120 distinct messages in the file.
-
-The test verifies that there are no missing or duplicated messages rather than simply checking that a mutex exists somewhere in the code and declaring victory.
-
-The failure tests also create a real filesystem error, verify that buffered entries survive it and then retry against a valid destination.
-
-Those paths are probably less glamorous than checking that:
-
-```powershell
-New-LogEntry 'Hello World'
-```
-
-works, but they're also the reason I bothered revisiting the function in the first place.
 
 ## Closing notes
 

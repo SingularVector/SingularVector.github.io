@@ -107,28 +107,15 @@ SQL history doesn't replace a good application log, though. I've used different 
 
 If you're already using it, you can use the same function in your scheduled-task wrapper to record job and rule identifiers, execution status and errors alongside your other automation logs. Keep those log files outside the cleanup scope. IT-ToolBox is not a dependency of Remove-Old-Files; it simply complements the SQL history.
 
-## Testing the Account, Not Just the Code
+## Running It Unattended
 
 A cleanup script working from my administrator session is one thing. Running it unattended under a different account is another.
 
-Before preparing this release, I installed the SQL schema in my Windows file-server lab and exercised the complete cleanup workflow. The repository includes an acceptance script that generates its own disposable test data and runs these checks.
+In my lab, the first scheduled run failed because I had configured a relative launcher path without the correct working directory. Setting the task's `Start in` directory to the deployment root solved that problem.
 
-| Live SQL acceptance | Observed result |
-| --- | --- |
-| ReportOnly and WhatIf across two rules | 8 candidates; no files removed or history written |
-| First execution | 8 eligible files deleted |
-| Introduce an old read-only file | Partial job; failed rule recorded |
-| Remove the read-only attribute and retry | Successful run; earlier failure retained in SQL |
+I also tried leaving a read-only file in the cleanup folder. The task returned exit code `1` and left the file in place. Removing the read-only attribute let the next execution finish with exit code `0`.
 
-Three real job attempts produced six rule records, as expected. The results were also inspected in SQL, not simply inferred from what the command printed.
-
-The final step was to test the solution through Windows Task Scheduler, rather than from an interactive PowerShell session.
-
-The scheduled job successfully removed four eligible files while leaving seven untouched. I then introduced a read-only file to simulate a cleanup failure. The task returned exit code `1` and preserved the file. After removing the read-only attribute, the next execution completed successfully with exit code `0`.
-
-These tests confirmed that the solution behaves as expected when executed through Windows Task Scheduler, including when something goes wrong.
-
-It is not a certification of every possible Windows environment: these were on-demand runs on a local lab server, not tests of every service identity, remote share, recurring trigger or SQL authentication mode. I recommend repeating them under your intended task identity. The [verification notes](https://github.com/SingularVector/Remove-Old-Files/blob/v2.0.0/docs/verification.md) distinguish the interactive SQL evidence from the scheduler evidence.
+Before enabling a recurring cleanup, use disposable data to check the scheduled account, its access to SQL Server and the cleanup paths, and how the job reports a failure. The [implementation guide](https://github.com/SingularVector/Remove-Old-Files/blob/v2.0.0/docs/implementation-guide.md) covers the Task Scheduler setup.
 
 ## When I Would Use It
 
@@ -136,7 +123,7 @@ For a one-off cleanup in a single directory, I would still use the short PowerSh
 
 If, on the other hand, you are responsible for recurring cleanup jobs, different applications have different retention requirements, and you need to explain what was removed or why a scheduled job failed, this is the solution I would use.
 
-The complete project is MIT-licensed. The source, SQL installer, example data generator, acceptance tests and deployment documentation are available in the repository. Start with a disposable lab, review the HTML report and then decide whether to enable deletion.
+The complete project is MIT-licensed. The source, SQL installer, example data generator and deployment documentation are available in the repository. Start with a disposable lab, review the HTML report and then decide whether to enable deletion.
 
 [**Download Remove-Old-Files 2.0.0**](https://github.com/SingularVector/Remove-Old-Files/releases/tag/v2.0.0) · [Implementation and operations guide](https://github.com/SingularVector/Remove-Old-Files/blob/v2.0.0/docs/implementation-guide.md)
 

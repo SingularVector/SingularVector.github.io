@@ -121,9 +121,7 @@ catch [System.Security.Cryptography.CryptographicException]
 
 For this example, use a passphrase comfortably below the maximum length so that the altered value remains within the parameter limit.
 
-The module's [string-encryption tests](https://github.com/SingularVector/IT-ToolBox/blob/5ea85e41a0672847e70716342651af52179ac649/Tests/StringEncryption.Tests.ps1) cover more than this: Unicode and multiline strings, empty input, fresh salts and nonces, incorrect passphrases, and changes to the salt, nonce, ciphertext and tag. They also check malformed input and size limits.
-
-There is an independent fixture generated with Python's cryptography library. That gives the tests a value produced outside these two functions, rather than relying entirely on an encrypt/decrypt pair that could share the same mistake.
+A successful round trip alone does not establish compatibility: the two functions could share the same mistake. That's why I also use an encrypted value produced independently with Python's cryptography library.
 
 ## Migrating existing encrypted strings
 

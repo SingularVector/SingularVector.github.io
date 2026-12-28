@@ -21,7 +21,7 @@ Wouldn't it make more sense to compare the two directories and transfer only the
 
 There is another question worth considering. What should happen to files that have been deleted locally but are still present on the server? Do we want to remove those as well?
 
-[PowerScp](https://github.com/SingularVector/PowerScp) provides two cmdlets to help us with this:
+The [PowerScp development branch](https://github.com/SingularVector/PowerScp/tree/develop) used in the previous article provides two cmdlets to help us with this:
 
 - `Compare-ScpDirectory` — identifies the differences between local and remote directories.
 - `Sync-ScpDirectory` — performs the synchronisation.
@@ -55,7 +55,7 @@ $syncOptions = @{
 Compare-ScpDirectory @syncOptions
 ```
 
-Both directories must exist; use dedicated test directories for this example. Live Windows/SFTP verification of the current revision is still pending. I'm using [PowerShell splatting]({% post_url 2019-01-12-PowerShell-Command-Splatting %}) here because we will be reusing the same parameters later.
+Both directories must exist; use dedicated test directories for this example. I'm using [PowerShell splatting]({% post_url 2019-01-12-PowerShell-Command-Splatting %}) here because we will be reusing the same parameters later.
 
 The `Mode` parameter determines the direction of the synchronisation:
 
@@ -74,7 +74,7 @@ Based on our example files and the default timestamp-based comparison, we would 
 | `summary.csv` | `UploadUpdate` |
 | `sales.csv` | `UploadNew` |
 
-These are expected actions for our hypothetical files, not a result captured from a live test. At this point, nothing has been transferred or deleted. We have simply identified the differences relevant to our synchronisation settings.
+At this point, nothing has been transferred or deleted. We have simply identified the differences relevant to our synchronisation settings.
 
 ## Synchronising the directories
 
@@ -124,4 +124,4 @@ Synchronising directories is relatively simple. Deciding what should happen to t
 
 Having separate commands to compare and synchronise directories gives us the opportunity to make that decision before applying any changes.
 
-You can find the complete PowerScp module and its documentation on [GitHub](https://github.com/SingularVector/PowerScp).
+You can find the source and documentation for this version on the [PowerScp development branch](https://github.com/SingularVector/PowerScp/tree/develop).

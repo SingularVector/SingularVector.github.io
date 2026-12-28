@@ -44,15 +44,24 @@ If you’re unsure which filesystem to check, start with [Before Moving Files, C
 
 ## Count the file once
 
-I wrote [open-deleted-files.py](https://github.com/SingularVector/open-deleted-files) for when the list is long enough that I don’t want to match up device and inode numbers by eye. Run it with a path on the filesystem you want to check:
+I wrote [open-deleted-files.py](https://github.com/SingularVector/open-deleted-files) for when the list is long enough that I don’t want to match up device and inode numbers by eye. Clone the repository on a Linux machine with Python 3.6 or later installed:
+
+```bash
+git clone https://github.com/SingularVector/open-deleted-files.git
+cd open-deleted-files
+```
+
+Run it with a path on the filesystem you want to check:
 
 ```bash
 sudo python3 open-deleted-files.py /var/log
 ```
 
+The path selects the filesystem, not the directory. If `/var/log` is on the root filesystem, the script can find deleted files held open elsewhere on that same filesystem too.
+
 The script shows one row per file, with all the visible PIDs that hold it open. It sorts by allocated bytes and shows the logical file size separately. Those numbers can differ if, for example, a file has holes that take up no blocks. The allocation figure describes the file at scan time. It isn’t a promise of how much space `df` will gain.
 
-The script looks at open file descriptors under Linux’s `/proc`. If permissions block part of the scan, it reports that. A file held only by a memory mapping can escape this check. [Linux manual · Process file descriptors](https://man7.org/linux/man-pages/man5/proc_pid_fd.5.html)
+The script looks at open file descriptors under Linux’s `/proc`. If permissions block part of the scan, it reports that. Processes can open or close descriptors while the scan is running, and a file held only by a memory mapping can escape this check. [Linux manual · Process file descriptors](https://man7.org/linux/man-pages/man5/proc_pid_fd.5.html)
 
 Once you know which process owns the descriptor, check how the service normally reopens its logs. In the lab I could stop both processes because their only job was to hold the file open. On a real server I’d check the service’s log rotation procedure first.
 
