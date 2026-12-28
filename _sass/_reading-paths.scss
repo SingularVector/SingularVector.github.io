@@ -9,25 +9,31 @@
 }
 
 .reading-path h2 {
-    margin: 10px 0;
+    margin: 0 0 10px;
     color: $site-ink;
-    font-size: 26px;
+    font-size: 23px;
     line-height: 1.3;
 }
 
 .reading-path__intro {
     max-width: 75ch;
     color: $site-muted;
+    margin: 0;
+    font-size: 15px;
 }
 
 .reading-path__steps {
-    margin: 24px 0 0;
-    padding-left: 26px;
+    margin: 18px 0 0;
+    padding-left: 24px;
 }
 
 .reading-path__steps li {
-    padding: 0 0 14px 8px;
+    padding: 0 0 12px 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid $site-line;
 }
+
+.reading-path__steps li:last-child { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
 
 .reading-path__steps li::marker {
     color: $site-accent;
@@ -100,12 +106,20 @@
 }
 
 .tool-card h2 {
-    margin: 14px 0;
+    margin: 10px 0;
     color: $site-ink;
-    font-size: 26px;
+    font-size: 22px;
+    line-height: 1.3;
 }
 
-.tool-card > p:not(.discovery-eyebrow) {
+.tool-card__kind {
+    margin: 0;
+    color: $site-accent;
+    font: 12px/1.5 $site-font-mono;
+    overflow-wrap: anywhere;
+}
+
+.tool-card > p:not(.tool-card__kind) {
     margin: 0 0 $site-space-5;
     color: $site-muted;
     font-size: 15px;
@@ -113,13 +127,16 @@
 
 .tool-card__links {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px 18px;
     margin-top: auto;
     padding-top: $site-space-4;
     border-top: 1px solid $site-line;
     font-size: 14px;
 }
+
+.tool-card__links a:hover { text-decoration: underline; text-underline-offset: .15em; }
 
 .tool-card__links a,
 .article-series a,

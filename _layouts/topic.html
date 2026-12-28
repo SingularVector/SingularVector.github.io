@@ -21,5 +21,19 @@ layout: discovery
 {% endif %}
 {% include topic-reading-paths.html %}
 {% include topic-posts.html topic=topic %}
-<div class="discovery-toolbar"><span>{{ topic_posts | size }} {% if topic_posts.size == 1 %}article{% else %}articles{% endif %}</span><a href="{{ '/search/' | relative_url }}">Search the archive &rarr;</a></div>
-<div class="discovery-posts">{% for post in topic_posts %}{% include discovery-post.html post=post %}{% endfor %}</div>
+<section class="discovery-topic-archive" aria-labelledby="topic-articles">
+  <div class="discovery-toolbar">
+    <div>
+      <h2 id="topic-articles">Articles</h2>
+      <span>{{ topic_posts | size }} {% if topic_posts.size == 1 %}article{% else %}articles{% endif %}</span>
+    </div>
+    <a href="{{ '/search/' | relative_url }}">Search the archive <span aria-hidden="true">↗</span></a>
+  </div>
+  {% if topic_posts.size > 0 %}
+    <div class="discovery-posts">
+      {% for post in topic_posts %}{% include discovery-post.html post=post %}{% endfor %}
+    </div>
+  {% else %}
+    <p class="discovery-empty">No published articles in this topic yet.</p>
+  {% endif %}
+</section>

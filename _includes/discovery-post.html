@@ -1,4 +1,12 @@
+{% assign discovery_item = include.post %}
+{% assign discovery_summary = discovery_item.description | default: discovery_item.excerpt | strip_html | normalize_whitespace %}
 <article class="discovery-post">
-  <time class="discovery-date" datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: '%d %b %Y' }}</time>
-  <div><h3><a href="{{ include.post.url | relative_url }}">{{ include.post.title | escape }}</a></h3>{% if include.post.excerpt %}<p>{{ include.post.excerpt | strip_html | truncate: 170 }}</p>{% endif %}</div>
+  <div class="discovery-post-meta">
+    <time class="discovery-date" datetime="{{ discovery_item.date | date_to_xmlschema }}">{{ discovery_item.date | date: '%d %b %Y' }}</time>
+    {% if discovery_item.categories.size > 0 %}<span class="discovery-post-category">{{ discovery_item.categories | first | replace: '_', ' ' | escape }}</span>{% endif %}
+  </div>
+  <div class="discovery-post-body">
+    <h3><a href="{{ discovery_item.url | relative_url }}">{{ discovery_item.title | escape }}</a></h3>
+    {% if discovery_summary != empty %}<p>{{ discovery_summary | truncate: 180 | escape_once }}</p>{% endif %}
+  </div>
 </article>

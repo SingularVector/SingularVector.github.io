@@ -63,42 +63,61 @@ function searchArchive(query) {
   return results;
 }
 
+// Keep the existing index and ranking; render the archive as accessible text-first rows.
 $(document).ready(function() {
   $('input#search').on('input', function () {
-    var resultdiv = $('#results');
+    var results = document.getElementById('results');
+    var status = document.getElementById('search-status');
+    if (!results) return;
     var query = $(this).val().trim();
-    var result = searchArchive(query);
-    resultdiv.empty();
+    results.textContent = '';
+    if (status) status.textContent = '';
     if (!query) return;
-    resultdiv.prepend('<p class="results__found">'+result.length+' {{ site.data.ui-text[site.locale].results_found | default: "Result(s) found" }}</p>');
-    for (var item in result) {
-      var ref = result[item].ref;
-      if(store[ref].teaser){
-        var searchitem =
-          '<div class="list__item">'+
-            '<article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">'+
-              '<h2 class="archive__item-title" itemprop="headline">'+
-                '<a href="'+store[ref].url+'" rel="permalink">'+store[ref].title+'</a>'+
-              '</h2>'+
-              '<div class="archive__item-teaser">'+
-                '<img src="'+store[ref].teaser+'" alt="">'+
-              '</div>'+
-              '<p class="archive__item-excerpt" itemprop="description">'+store[ref].excerpt.split(" ").splice(0,20).join(" ")+'...</p>'+
-            '</article>'+
-          '</div>';
-      }
-      else{
-    	  var searchitem =
-          '<div class="list__item">'+
-            '<article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">'+
-              '<h2 class="archive__item-title" itemprop="headline">'+
-                '<a href="'+store[ref].url+'" rel="permalink">'+store[ref].title+'</a>'+
-              '</h2>'+
-              '<p class="archive__item-excerpt" itemprop="description">'+store[ref].excerpt.split(" ").splice(0,20).join(" ")+'...</p>'+
-            '</article>'+
-          '</div>';
-      }
-      resultdiv.append(searchitem);
+
+    var matches = searchArchive(query);
+    var message = matches.length === 0
+      ? 'No results. Try a different command, topic or error message.'
+      : matches.length + (matches.length === 1 ? ' result' : ' results');
+    if (status) {
+      status.textContent = message;
+    } else {
+      var count = document.createElement('p');
+      count.className = 'results__found';
+      count.textContent = message;
+      results.appendChild(count);
     }
+
+    var fragment = document.createDocumentFragment();
+    matches.forEach(function (match) {
+      var entry = store[match.ref];
+      var row = document.createElement('article');
+      row.className = 'search-result';
+
+      var categories = Array.isArray(entry.categories) ? entry.categories : [];
+      if (categories.length) {
+        var category = document.createElement('p');
+        category.className = 'search-result__category';
+        category.textContent = categories[0].replace(/_/g, ' ');
+        row.appendChild(category);
+      }
+
+      var heading = document.createElement('h2');
+      var link = document.createElement('a');
+      link.href = entry.url;
+      link.rel = 'permalink';
+      link.textContent = entry.title;
+      heading.appendChild(link);
+      row.appendChild(heading);
+
+      var words = (entry.excerpt || '').trim().split(/\s+/);
+      if (words[0]) {
+        var excerpt = document.createElement('p');
+        excerpt.className = 'search-result__excerpt';
+        excerpt.textContent = words.slice(0, 20).join(' ') + (words.length > 20 ? '…' : '');
+        row.appendChild(excerpt);
+      }
+      fragment.appendChild(row);
+    });
+    results.appendChild(fragment);
   });
 });

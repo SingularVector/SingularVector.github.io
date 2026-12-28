@@ -4,4 +4,4 @@
   {%- assign category_posts = site.categories[category] -%}
   {%- if category_posts -%}{%- assign topic_posts = topic_posts | concat: category_posts -%}{%- endif -%}
 {%- endfor -%}
-{%- assign topic_posts = topic_posts | uniq | sort: "date" | reverse | where_exp: "post", "post.hidden != true" -%}
+{%- assign topic_posts = topic_posts | uniq | sort: "date" | reverse | where_exp: "post", "post.hidden != true" | where_exp: "post", "post.published != false" | where_exp: "post", "post.date <= site.time" -%}

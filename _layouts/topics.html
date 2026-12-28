@@ -1,15 +1,31 @@
 ---
 layout: discovery
 ---
-{% assign archive_posts = site.posts | where_exp: "post", "post.hidden != true" %}
-<div class="discovery-toolbar"><span>{{ archive_posts | size }} articles in the archive</span><a href="{{ '/articles/' | relative_url }}">Browse every article &rarr;</a></div>
-<div class="discovery-topics">
-{% for topic in site.data.topics %}
-  {% include topic-posts.html topic=topic %}
-  {% if topic_posts.size > 0 %}
-  {% assign topic_url = topic.id | prepend: '/topics/' | append: '/' %}
-  <article class="discovery-topic"><p class="discovery-count">{{ topic_posts | size }} {% if topic_posts.size == 1 %}article{% else %}articles{% endif %}</p><h2><a href="{{ topic_url | relative_url }}">{{ topic.title | escape }}</a></h2><p>{{ topic.description | escape }}</p><a class="discovery-topic-link" href="{{ topic_url | relative_url }}">Explore topic <span aria-hidden="true">&nearr;</span><span class="sr-only">: {{ topic.title | escape }}</span></a></article>
-  {% endif %}
-{% endfor %}
+{% assign archive_posts = site.posts | where_exp: 'post', 'post.published != false' | where_exp: 'post', 'post.hidden != true' | where_exp: 'post', 'post.date <= site.time' %}
+<div class="discovery-toolbar">
+  <span>{{ archive_posts | size }} {% if archive_posts.size == 1 %}article{% else %}articles{% endif %} in the archive</span>
+  <div class="discovery-actions">
+    <a href="{{ '/articles/' | relative_url }}">Browse every article <span aria-hidden="true">↗</span></a>
+    <a href="{{ '/search/' | relative_url }}">Search <span aria-hidden="true">↗</span></a>
+  </div>
 </div>
-<p class="discovery-footnote">Some articles cover more than one topic. Each topic brings the relevant guides together.</p>
+{% assign visible_topics = 0 %}
+<div class="discovery-topics">
+  {% for topic in site.data.topics %}
+    {% include topic-posts.html topic=topic %}
+    {% if topic_posts.size > 0 %}
+      {% assign visible_topics = visible_topics | plus: 1 %}
+      {% assign topic_url = topic.id | prepend: '/topics/' | append: '/' %}
+      <article class="discovery-topic">
+        <h2><a href="{{ topic_url | relative_url }}">{{ topic.title | escape }} <span aria-hidden="true">↗</span></a></h2>
+        <p>{{ topic.description | escape }}</p>
+        <p class="discovery-count">{{ topic_posts | size }} {% if topic_posts.size == 1 %}article{% else %}articles{% endif %}</p>
+      </article>
+    {% endif %}
+  {% endfor %}
+</div>
+{% if visible_topics > 0 %}
+  <p class="discovery-footnote">Some articles cover more than one topic.</p>
+{% else %}
+  <p class="discovery-empty">No topics with published articles yet.</p>
+{% endif %}

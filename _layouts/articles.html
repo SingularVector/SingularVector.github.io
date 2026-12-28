@@ -2,8 +2,39 @@
 layout: discovery
 ---
 {{ content }}
-{% assign archive_posts = site.posts | where_exp: "post", "post.hidden != true" %}
+{% assign archive_posts = site.posts | where_exp: 'post', 'post.published != false' | where_exp: 'post', 'post.hidden != true' | where_exp: 'post', 'post.date <= site.time' %}
 {% assign years = archive_posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
-<div class="discovery-toolbar"><span>{{ archive_posts | size }} articles</span><a href="{{ '/topics/' | relative_url }}">Browse by topic &rarr;</a></div>
-<nav class="discovery-years" aria-label="Jump to publication year">{% for year in years %}<a href="#year-{{ year.name }}">{{ year.name }} <span>({{ year.items | size }})</span></a>{% endfor %}</nav>
-{% for year in years %}<section id="year-{{ year.name }}" class="discovery-year" aria-labelledby="heading-{{ year.name }}"><h2 id="heading-{{ year.name }}">{{ year.name }}</h2><div class="discovery-posts">{% for post in year.items %}{% include discovery-post.html post=post %}{% endfor %}</div><a class="discovery-back-top" href="#page-title">Back to top &uarr;</a></section>{% endfor %}
+<div class="discovery-toolbar">
+  <span>{{ archive_posts | size }} {% if archive_posts.size == 1 %}article{% else %}articles{% endif %}</span>
+  <div class="discovery-actions">
+    <a href="{{ '/topics/' | relative_url }}">Browse by topic <span aria-hidden="true">↗</span></a>
+    <a href="{{ '/search/' | relative_url }}">Search <span aria-hidden="true">↗</span></a>
+  </div>
+</div>
+{% if years.size > 0 %}
+  <div class="discovery-archive">
+    <nav class="discovery-years" aria-label="Jump to publication year">
+      <p>Publication year</p>
+      <ul>
+        {% for year in years %}
+          <li><a href="#year-{{ year.name }}" aria-label="{{ year.name }}, {{ year.items | size }} {% if year.items.size == 1 %}article{% else %}articles{% endif %}">{{ year.name }} <span>{{ year.items | size }}</span></a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <div class="discovery-year-list">
+      {% for year in years %}
+        <section id="year-{{ year.name }}" class="discovery-year" aria-labelledby="heading-{{ year.name }}">
+          <h2 id="heading-{{ year.name }}">{{ year.name }}</h2>
+          <div class="discovery-posts">
+            {% for post in year.items %}
+              {% include discovery-post.html post=post %}
+            {% endfor %}
+          </div>
+          <a class="discovery-back-top" href="#page-title">Back to top <span aria-hidden="true">↑</span></a>
+        </section>
+      {% endfor %}
+    </div>
+  </div>
+{% else %}
+  <p class="discovery-empty">No published articles yet.</p>
+{% endif %}

@@ -30,6 +30,7 @@ Keep the default root size responsive to the reader's browser settings, body tex
 
 ## Reading paths, tools and sharing
 
+- The article archive groups available posts by publication year; the year index stays beside the list on wider screens. The order of topic entries in `_data/topics.yml` is shared by the homepage and topic index. Search retains the existing Lunr index and ranking while presenting text-first result rows.
 - `_data/reading_paths.yml` defines ordered paths using article filenames without `.md`. The first topic is the series panel's destination; paths may also appear on other relevant topic pages. Each step needs a short description of the problem it helps solve. Keep each article in one primary path so its series panel has a clear home.
 - `_data/tools.yml` pairs a tool's source with its companion article. A card appears only after that article is published. Keep requirements and release status accurate; the repository remains the source of truth.
 - Drafts (`published: false`), hidden posts and future-dated posts are excluded from reading paths, series panels and tool cards, even in a future-enabled preview. Their links appear after a normal build includes the available article.

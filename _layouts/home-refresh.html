@@ -28,17 +28,8 @@ layout: default
     </section>
     <nav class="home-topics" aria-label="Browse by topic">
       <ul class="home-topic-links">
-        {% assign topic_order = 'linux,infrastructure,python,powershell,identity,git' | split: ',' %}
-        {% for topic_id in topic_order %}
-          {% assign topic = site.data.topics | where: 'id', topic_id | first %}
-          {% if topic %}
-            <li><a href="{{ topic.id | prepend: '/topics/' | append: '/' | relative_url }}">{{ topic.title | escape }}</a></li>
-          {% endif %}
-        {% endfor %}
         {% for topic in site.data.topics %}
-          {% unless topic_order contains topic.id %}
-            <li><a href="{{ topic.id | prepend: '/topics/' | append: '/' | relative_url }}">{{ topic.title | escape }}</a></li>
-          {% endunless %}
+          <li><a href="{{ topic.id | prepend: '/topics/' | append: '/' | relative_url }}">{{ topic.title | escape }}</a></li>
         {% endfor %}
       </ul>
     </nav>
