@@ -190,6 +190,7 @@ exclude:
   - AGENTS.md
   - EDITORIAL_GUIDE.md
   - assets/images/README.md
+  - assets/fonts/README.md
   - "*.sublime-project"
   - "*.sublime-workspace"
   - vendor
